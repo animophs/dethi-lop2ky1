@@ -9,7 +9,7 @@ năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**.
 2. Nhập **Họ và tên thí sinh**.
 3. Chọn môn muốn thi: **Môn Toán** hoặc **Tiếng Việt**.
 4. Bấm **Bắt đầu thi thử**.
-5. Làm bài (mỗi môn **24 câu hỏi**, thời gian 40 phút, đồng hồ đếm ngược).
+5. Làm bài (mỗi môn **24 câu hỏi**, thời gian 45 phút, đồng hồ đếm ngược).
 6. Bấm **Chấm điểm** → hệ thống hiện ngay **điểm thi** (thang 10),
    số câu đúng, thời gian làm và lời nhận xét.
 7. Mục **Xem lại bài làm** cho biết câu nào đúng, câu nào sai,

@@ -269,7 +269,7 @@ var EXAMS = {
   toan: {
     name: "Toán",
     short: "Toán",
-    timeLimit: 40,
+    timeLimit: 45,
     deSo: 1,
     parts: [
       {
@@ -999,7 +999,7 @@ var EXAMS = {
   tiengvat: {
     name: "Tiếng Việt",
     short: "Tiếng Việt",
-    timeLimit: 40,
+    timeLimit: 45,
     deSo: 1,
     parts: [
       {
