@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Đề thi thử &ndash; To&aacute;n &amp; Tiếng Việt (Lớp 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="bg-deco bg-deco-1" aria-hidden="true"></div>
+  <div class="bg-deco bg-deco-2" aria-hidden="true"></div>
+
+  <!-- ================= MÀN HÌNH BẮT ĐẦU ================= -->
+  <section class="screen is-active" id="screenStart">
+    <div class="paper start-paper">
+      <div class="start-top">
+        <div class="start-school">
+          <div class="t1">TRƯỜNG TIỂU HỌC ............</div>
+          <div class="t2">Năm học: 2026 &ndash; 2027</div>
+        </div>
+        <div class="start-heading">
+          <h1 class="start-title">ĐỀ THI THỬ</h1>
+          <div class="start-sub">M&ocirc;n: To&aacute;n &amp; Tiếng Việt &ndash; Lớp 2</div>
+        </div>
+      </div>
+
+      <div class="dashed"></div>
+
+      <p class="start-lead">Ch&agrave;o bạn! H&atilde;y nhập t&ecirc;n rồi chọn m&ocirc;n muốn thi thử nh&eacute;.</p>
+
+      <label class="field-label" for="inputName">Họ v&agrave; t&ecirc;n th&iacute; sinh</label>
+      <input class="field-input" id="inputName" type="text" placeholder="VD: Nguyễn Văn An" autocomplete="off" />
+      <p class="field-error" id="nameError">Bạn chưa nhập t&ecirc;n. H&atilde;y nhập t&ecirc;n trước khi bắt đầu.</p>
+
+      <div class="field-label">Chọn m&ocirc;n thi</div>
+      <div class="subject-grid" id="subjectGrid">
+        <button type="button" class="subject-card is-selected" data-subject="toan">
+          <span class="subject-emoji">🔢</span>
+          <span class="subject-name">M&ocirc;n To&aacute;n</span>
+          <span class="subject-desc">Số, ph&eacute;p t&iacute;nh, b&agrave;i to&aacute;n</span>
+        </button>
+        <button type="button" class="subject-card" data-subject="tiengvat">
+          <span class="subject-emoji">📖</span>
+          <span class="subject-name">Tiếng Việt</span>
+          <span class="subject-desc">Đọc hiểu, luyện từ, ch&iacute;nh tả</span>
+        </button>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnStart">Bắt đầu thi thử</button>
+      <p class="start-note">Mỗi m&ocirc;n 24 c&acirc;u hỏi &bull; Thời gian 40 ph&uacute;t</p>
+    </div>
+  </section>
+
+  <!-- ================= MÀN HÌNH LÀM BÀI ================= -->
+  <section class="screen" id="screenExam">
+    <div class="exam-bar" id="examBar">
+      <div class="exam-bar-in">
+        <div class="eb-left">
+          <span class="eb-subject" id="ebSubject">To&aacute;n</span>
+          <span class="eb-name" id="ebName"></span>
+        </div>
+        <div class="eb-right">
+          <span class="eb-progress" id="ebProgress">0 / 20</span>
+          <span class="eb-timer" id="ebTimer">40:00</span>
+        </div>
+      </div>
+      <div class="eb-progressbar"><span id="ebBarFill"></span></div>
+    </div>
+
+    <div class="paper exam-paper">
+      <div class="exam-head">
+        <div class="eh-left">
+          <div class="eh-line">TRƯỜNG TIỂU HỌC ............</div>
+          <div class="eh-line">Họ v&agrave; t&ecirc;n: <b id="ehName"></b></div>
+        </div>
+        <div class="eh-right">
+          <div class="eh-line bold">ĐỀ THI THỬ &ndash; ĐỀ SỐ <span id="ehDe"></span></div>
+          <div class="eh-line bold">M&ocirc;n: <span id="ehMon"></span> &ndash; Lớp 2</div>
+          <div class="eh-line italic">Thời gian: 40 ph&uacute;t</div>
+        </div>
+      </div>
+
+      <div id="questionList" class="q-list"></div>
+
+      <div class="submit-zone">
+        <p class="submit-hint" id="submitHint"></p>
+        <button class="btn btn-primary btn-lg" id="btnGrade">Chấm điểm</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MÀN HÌNH KẾT QUẢ ================= -->
+  <section class="screen" id="screenResult">
+    <div class="paper result-paper">
+      <div class="result-head">
+        <div class="rh-side">
+          <div class="rh-line">TRƯỜNG TIỂU HỌC ............</div>
+          <div class="rh-line">Năm học: <b>2026 &ndash; 2027</b></div>
+        </div>
+        <h2 class="rh-title">KẾT QUẢ CHẤM ĐIỂM</h2>
+        <div class="rh-side rh-right">
+          <div class="rh-line">Th&iacute; sinh: <b id="resName"></b></div>
+          <div class="rh-line" id="resSubject"></div>
+        </div>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="sc-bg" cx="80" cy="80" r="68"></circle>
+            <circle class="sc-val" id="scVal" cx="80" cy="80" r="68"
+                    stroke-dasharray="427.26" stroke-dashoffset="427.26"></circle>
+          </svg>
+          <div class="sc-text">
+            <span class="sc-num" id="resScore">0,0</span>
+            <small>/10</small>
+          </div>
+        </div>
+
+        <div class="score-info">
+          <div class="si-row"><span>Số c&acirc;u đ&uacute;ng</span><b id="resCorrect">0/20</b></div>
+          <div class="si-row"><span>Thời gian l&agrave;m b&agrave;i</span><b id="resTime">0 ph&uacute;t</b></div>
+          <div class="si-loi">
+            <div class="si-loi-title">Nhận x&eacute;t</div>
+            <div class="si-loi-text" id="resComment"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="review-title">Xem lại b&agrave;i l&agrave;m</h3>
+      <div id="reviewList" class="review-list"></div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btnAgain">L&agrave;m b&agrave;i mới</button>
+        <button class="btn btn-ghost" id="btnSwitch">Đổi m&ocirc;n</button>
+        <button class="btn btn-outline" id="btnPrint">In kết quả</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
