@@ -323,7 +323,7 @@ var EXAMS = {
             exp: "76 = 7 chục + 6 đơn vị, hàng đơn vị là 6." },
 
           { group: "so", q: "Số 58 được tạo thành từ:",
-            options: ["5 chục và 8 đơn vị", "8 chục và 5 chục", "5 chục và 5 đơn vị", "58 đơn vị"], a: 0,
+            options: ["5 chục và 8 đơn vị", "8 chục và 5 chục", "5 chục và 5 đơn vị", "8 chục và 5 đơn vị"], a: 0,
             exp: "58 = 5 chục + 8 đơn vị." },
 
           { group: "so", q: "Sắp xếp các số 21, 34, 58 theo thứ tự từ bé đến lớn:",
@@ -346,16 +346,16 @@ var EXAMS = {
             options: ["10 và 13", "9 và 12", "11 và 14", "8 và 11"], a: 0,
             exp: "Dãy tăng dần 3: 1, 4, 7, 10, 13, 16, 19 → hai số cần điền là 10 và 13." },
 
-          { group: "dayso", q: "Điền hai số thích hợp vào chỗ chấm của dãy số: 3; 6; 9; …; 15; 18.",
+          { group: "dayso", q: "Điền hai số thích hợp vào chỗ chấm của dãy số: 3; 6; 9; …; 18; 21.",
             options: ["12 và 15", "11 và 14", "13 và 16", "10 và 13"], a: 0,
-            exp: "Dãy tăng dần 3: 3, 6, 9, 12, 15, 18 → hai số cần điền là 12 và 15." },
+            exp: "Dãy tăng dần 3: 3, 6, 9, 12, 15, 18, 21 → hai số cần điền là 12 và 15." },
 
-          { group: "dayso", q: "Điền hai số thích hợp vào chỗ chấm của dãy số: 2; 5; 8; …; 14; 17.",
+          { group: "dayso", q: "Điền hai số thích hợp vào chỗ chấm của dãy số: 2; 5; 8; …; 17; 20.",
             options: ["11 và 14", "10 và 13", "12 và 15", "9 và 12"], a: 0,
-            exp: "Dãy tăng dần 3: 2, 5, 8, 11, 14, 17 → hai số cần điền là 11 và 14." },
+            exp: "Dãy tăng dần 3: 2, 5, 8, 11, 14, 17, 20 → hai số cần điền là 11 và 14." },
 
           { group: "sodieu", q: "Số lớn nhất có hai chữ số mà tổng các chữ số bằng 9 là:",
-            options: ["81", "90", "72", "63"], a: 0,
+            options: ["81", "90", "72", "63"], a: 1,
             exp: "Các số có tổng chữ số bằng 9: 18, 27, 36, 45, 54, 63, 72, 81, 90. Số lớn nhất là 90." },
 
           { group: "sodieu", q: "Tổng của số có hai chữ số giống nhau và số có một chữ số bằng 20. Hai số đó là:",
@@ -480,8 +480,8 @@ var EXAMS = {
             exp: "68 l − 45 l = 23 l là đúng. Các câu kia sai: 70 − 28 = 42; 8 dm = 80 cm; một ngày có 24 giờ." },
 
           { group: "dungsai", q: "Câu nào sau đây SAI?",
-            options: ["Tháng 3 có 31 ngày", "8 dm = 80 cm", "Một ngày có 24 giờ", "70 kg − 28 kg = 42"], a: 3,
-            exp: "70 kg − 28 kg = 42 kg, không phải 42. Các câu kia đều đúng." },
+            options: ["Tháng 3 có 31 ngày", "8 dm = 80 cm", "Một ngày có 24 giờ", "70 kg − 28 kg = 52 kg"], a: 3,
+            exp: "70 kg − 28 kg = 42 kg, không phải 52 kg. Các câu kia đều đúng." },
 
           /* ---------- Hình học, đếm hình ---------- */
           { group: "demhinh", q: "Hình bên có bao nhiêu hình tam giác?",
@@ -1011,7 +1011,7 @@ var EXAMS = {
           {
             group: "tv-bai1",
             passageTitle: "Buổi sáng ở sân trường",
-            passage: "Buổi sáng thứ hai, sân trường em rộn ràng tiếng nói cười. Những hàng cây bàng tỏa bóng mát. Trên cành, mấy chú chim sâu chuyện từ lá này sang lá khác. Các bạn học sinh vui vẻ xếp hàng ngay ngắn trước lớp. Bạn Minh nhặt chiếc lá khô bỏ vào thùng rác. Cô giáo mỉm cười khen Minh giữ gìn trường học sạch đẹp.",
+            passage: "Buổi sáng thứ hai, sân trường em rộn ràng tiếng nói cười. Những hàng cây bàng tỏa bóng mát. Trên cành, mấy chú chim sâu chuyền từ lá này sang lá khác. Các bạn học sinh vui vẻ xếp hàng ngay ngắn trước lớp. Bạn Minh nhặt chiếc lá khô bỏ vào thùng rác. Cô giáo mỉm cười khen Minh giữ gìn trường học sạch đẹp.",
             q: "Sân trường rộn ràng tiếng cười vào lúc nào?",
             options: ["Buổi tối", "Buổi chiều", "Buổi sáng", "Nửa đêm"], a: 2,
             exp: "Bài viết mở đầu: “Buổi sáng thứ hai, sân trường em rộn ràng tiếng nói cười.”"
@@ -1025,8 +1025,8 @@ var EXAMS = {
           {
             group: "tv-bai1",
             q: "Mấy chú chim trên cành đang làm gì?",
-            options: ["Bay ra xa", "Sâu chuyện từ lá này sang lá khác", "Đang ngủ", "Kêu lả lơi"], a: 1,
-            exp: "Trong bài có câu: “mấy chú chim sâu chuyện từ lá này sang lá khác.”"
+            options: ["Bay ra xa", "Chuyền từ lá này sang lá khác", "Đang ngủ", "Đang tắm nắng"], a: 1,
+            exp: "Trong bài có câu: “mấy chú chim sâu chuyền từ lá này sang lá khác.”"
           },
           {
             group: "tv-bai1",
@@ -1124,19 +1124,19 @@ var EXAMS = {
             exp: "Câu viết đúng: “Em đi học.” (viết hoa đầu câu và có dấu chấm cuối câu)." },
 
           { group: "tv-chinh", q: "Từ nào sau đây viết đúng chính tả?",
-            options: ["Chim bói", "Chim bời", "Chim bôi", "Chim bới"], a: 0,
-            exp: "Đúng là “chim bói” (chim bói cá)." },
+            options: ["Chim bói cá", "Chim bời cá", "Chim bôi cá", "Chim bới cá"], a: 0,
+            exp: "Đúng là “chim bói cá”." },
 
-          { group: "tv-chinh", q: "Chọn âm còn thiếu để điền vào chỗ trống: “…ắn” (ngắn).",
+          { group: "tv-chinh", q: "Chọn âm còn thiếu để điền vào chỗ trống: “…ắn” (trái nghĩa với “dài”).",
             options: ["ng", "g", "n", "gh"], a: 0,
             exp: "Điền “ng” ta được chữ “ngắn”." },
 
-          { group: "tv-chinh", q: "Chọn chữ còn thiếu để điền vào chỗ trống: “…ít” (kít).",
+          { group: "tv-chinh", q: "Chọn chữ còn thiếu để điền vào chỗ trống: “…ít” (tiếng phanh xe kêu).",
             options: ["c", "k", "g", "q"], a: 1,
             exp: "Điền “k” ta được chữ “kít”." },
 
           { group: "tv-chinh", q: "Từ nào sau đây viết đúng chính tả?",
-            options: ["Cô giáo", "Cô giáo", "Cô gáo", "Cô già"], a: 0,
+            options: ["Cô giáo", "Cô giao", "Cô gáo", "Cô dáo"], a: 0,
             exp: "Đúng là “cô giáo”." },
 
           /* ---------- Dấu câu ---------- */
@@ -1183,13 +1183,31 @@ var EXAMS = {
             exp: "“Nhỏ” là từ chỉ đặc điểm." },
 
           { group: "tv-timtu", q: "Tìm từ chỉ sự vật trong câu “Các bạn chơi bóng trên sân trường”:",
-            options: ["bóng", "chơi", "các bạn", "trên"], a: 0,
+            options: ["bóng", "chơi", "chơi bóng", "trên"], a: 0,
             exp: "“Bóng” là từ chỉ sự vật; “chơi” chỉ hoạt động." }
         ]
       }
     ]
   }
 };
+
+/* Gắn đoạn văn cho mọi câu cùng nhóm, để đoạn văn luôn hiện
+   trước câu hỏi dù thứ tự câu bị xáo trộn (chỉ cần khai báo ở 1 câu) */
+Object.keys(EXAMS).forEach(function (k) {
+  EXAMS[k].parts.forEach(function (part) {
+    var byGroup = {};
+    part.questions.forEach(function (q) {
+      if (q.group && q.passage) byGroup[q.group] = q;
+    });
+    part.questions.forEach(function (q) {
+      var src = byGroup[q.group];
+      if (src && !q.passage) {
+        q.passage = src.passage;
+        q.passageTitle = src.passageTitle;
+      }
+    });
+  });
+});
 
 /* Gán số đề ngẫu nhiên cho mỗi môn (1 -> 20) */
 Object.keys(EXAMS).forEach(function (k) {

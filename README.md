@@ -46,7 +46,7 @@ Nút bổ sung ở màn kết quả:
 | Quy đổi giờ | 13 giờ = 1 giờ chiều, 22 giờ = 10 giờ tối… |
 
 **PHẦN II. TỰ LUẬN (4 điểm) – 8 câu:**
-2 câu cộng/trừ 2 số · 2 câu cộng/trừ 3 số · 1 câu tính nhanh · 1 câu đơn vị ·
+1 câu cộng/trừ 2 số · 1 câu cộng/trừ 3 số · 1 câu tính nhanh · 1 câu đơn vị ·
 2 câu sơ đồ số (điền số vào hình, nhiều ô nhập) · 1 câu bài toán · 1 câu bài toán về tuổi
 
 #### Các dạng bài có hình (vẽ bằng SVG)
@@ -79,7 +79,7 @@ Nút bổ sung ở màn kết quả:
   Hiện có **186 câu** (Toán 153 câu, Tiếng Việt 33 câu).
 - **Quy ước:** mọi phép cộng/trừ đều có kết quả **dưới 100**; đơn vị đo chiều dài chỉ dùng **cm và dm**.
 - Cả hai phần Toán dùng cơ chế **lấy mẫu theo nhóm** (`pickGroups`): mỗi đề luôn có đủ
-  **19 dạng bài Toán** và **6 dạng bài Tiếng Việt**, không bao giờ thiếu dạng.
+  **22 dạng bài Toán** và **6 dạng bài Tiếng Việt**, không bao giờ thiếu dạng.
 - Hình trong đề được **vẽ bằng SVG** (không cần ảnh), hiển thị sharp ở mọi kích thước và in được đẹp.
 - Chấm điểm **tự động**: đáp án trắc nghiệm so khớp lựa chọn, đáp án tự luận
   (số hoặc chữ) so khớp không dấu để dễ chấp nhận.
