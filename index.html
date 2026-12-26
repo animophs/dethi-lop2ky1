@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261226b" />
 </head>
 <body>
 
@@ -31,11 +31,11 @@
 
       <div class="dashed"></div>
 
-      <p class="start-lead">Ch&agrave;o bạn! H&atilde;y nhập t&ecirc;n rồi chọn m&ocirc;n muốn thi thử nh&eacute;.</p>
+      <p class="start-lead">Ch&agrave;o bạn! H&atilde;y chọn t&ecirc;n rồi chọn m&ocirc;n muốn thi thử nh&eacute;.</p>
 
-      <label class="field-label" for="inputName">Họ v&agrave; t&ecirc;n th&iacute; sinh</label>
-      <input class="field-input" id="inputName" type="text" placeholder="VD: Nguyễn Văn An" autocomplete="off" />
-      <p class="field-error" id="nameError">Bạn chưa nhập t&ecirc;n. H&atilde;y nhập t&ecirc;n trước khi bắt đầu.</p>
+      <label class="field-label" for="inputUser">Bạn l&agrave; ai?</label>
+      <select class="field-input field-select" id="inputUser"></select>
+      <p class="field-error" id="nameError">Bạn chưa chọn t&ecirc;n. H&atilde;y chọn t&ecirc;n trước khi bắt đầu.</p>
 
       <div class="field-label">Chọn bộ đề</div>
       <div class="bank-grid" id="bankGrid">
@@ -66,6 +66,7 @@
       </div>
 
       <button class="btn btn-primary btn-block" id="btnStart">Bắt đầu thi thử</button>
+      <button type="button" class="btn btn-ghost btn-block btn-history" id="btnHistory">Lịch sử thi</button>
       <p class="start-note">Mỗi m&ocirc;n 24 c&acirc;u hỏi &bull; Thời gian 45 ph&uacute;t</p>
     </div>
   </section>
@@ -121,6 +122,7 @@
         <div class="rh-side rh-right">
           <div class="rh-line">Th&iacute; sinh: <b id="resName"></b></div>
           <div class="rh-line" id="resSubject"></div>
+          <div class="rh-line" id="resDate"></div>
         </div>
       </div>
 
@@ -147,19 +149,35 @@
         </div>
       </div>
 
+      <p class="save-note" id="saveNote" hidden></p>
+
       <h3 class="review-title">Xem lại b&agrave;i l&agrave;m</h3>
       <div id="reviewList" class="review-list"></div>
 
       <div class="result-actions">
         <button class="btn btn-primary" id="btnAgain">L&agrave;m b&agrave;i mới</button>
         <button class="btn btn-ghost" id="btnSwitch">Đổi m&ocirc;n</button>
+        <button class="btn btn-ghost" id="btnResHistory">Lịch sử thi</button>
         <button class="btn btn-outline" id="btnPrint">In kết quả</button>
       </div>
     </div>
   </section>
 
-  <script src="js/questions.js"></script>
-  <script src="js/questions-trenlop.js"></script>
-  <script src="js/app.js"></script>
+  <!-- ================= MÀN HÌNH LỊCH SỬ ================= -->
+  <section class="screen" id="screenHistory">
+    <div class="paper history-paper">
+      <h2 class="rh-title">LỊCH SỬ THI</h2>
+      <div class="user-tabs" id="userTabs"></div>
+      <div class="hist-stats" id="histStats"></div>
+      <div class="hist-list" id="histList"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btnHistHome">Về trang ch&iacute;nh</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/questions.js?v=20261226b"></script>
+  <script src="js/questions-trenlop.js?v=20261226b"></script>
+  <script src="js/app.js?v=20261226b"></script>
 </body>
 </html>

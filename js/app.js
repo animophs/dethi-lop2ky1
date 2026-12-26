@@ -41,11 +41,75 @@
 
   var OPT_KEYS = ["A", "B", "C", "D", "E"];
 
+  /* ---------------- Danh sách thí sinh ---------------- */
+  // Muốn đổi tên hiển thị thì sửa "label"; giữ nguyên "id" để không mất lịch sử.
+  var USERS = [
+    { id: "soc", icon: "🐿️", label: "Sóc (Quỳnh Diệp)" },
+    { id: "tho", icon: "🐰", label: "Thỏ (Ngọc Diệp)" }
+  ];
+  function getUser(id) {
+    return USERS.filter(function (u) { return u.id === id; })[0] || null;
+  }
+
+  /* ---------------- Lưu lịch sử thi (trong trình duyệt) ----------------
+     thithu.list.<user> : danh sách tóm tắt các lần thi, mới nhất ở đầu
+     thithu.exam.<id>   : bài làm chi tiết của từng lần thi            */
+  var store = {
+    read: function (key, fallback) {
+      try {
+        var v = JSON.parse(window.localStorage.getItem("thithu." + key));
+        return v === null || v === undefined ? fallback : v;
+      } catch (e) { return fallback; }
+    },
+    write: function (key, value) {
+      try {
+        window.localStorage.setItem("thithu." + key, JSON.stringify(value));
+        return true;
+      } catch (e) { return false; }
+    },
+    remove: function (key) {
+      try { window.localStorage.removeItem("thithu." + key); } catch (e) { /* bỏ qua */ }
+    }
+  };
+  function readList(userId) {
+    var list = store.read("list." + userId, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  // Bộ nhớ đầy: xoá phần chi tiết của lần thi cũ nhất, vẫn giữ lại điểm
+  function dropOldestDetail(exceptId) {
+    var oldest = null;
+    USERS.forEach(function (u) {
+      readList(u.id).forEach(function (r) {
+        if (r.id !== exceptId && !r.noDetail && (!oldest || r.at < oldest.at)) oldest = { id: r.id, at: r.at, user: u.id };
+      });
+    });
+    if (!oldest) return false;
+    store.remove("exam." + oldest.id);
+    var list = readList(oldest.user);
+    list.forEach(function (r) { if (r.id === oldest.id) r.noDetail = true; });
+    return store.write("list." + oldest.user, list);
+  }
+
+  function saveRecord(rec) {
+    while (!store.write("exam." + rec.id, rec.items)) {
+      if (!dropOldestDetail(rec.id)) return false;
+    }
+    var summary = {};
+    Object.keys(rec).forEach(function (k) { if (k !== "items") summary[k] = rec[k]; });
+    while (!store.write("list." + rec.user, [summary].concat(readList(rec.user)))) {
+      if (!dropOldestDetail(rec.id)) { store.remove("exam." + rec.id); return false; }
+    }
+    return true;
+  }
+
   /* ---------------- Trạng thái ---------------- */
   var state = {
+    user: "",
     name: "",
     subject: "toan",
     bank: "trenlop",
+    histUser: "soc",
     exam: null,        // { subjectKey, deSo, timeLimit, parts:[{...questions:[]}] }
     answers: {},       // qid -> answer (index cho mcq, string cho number/text)
     startedAt: 0,
@@ -157,7 +221,7 @@
       bankLabel: EXAM_BANK_LABELS[bankKey] || "",
       name: cfg.name,
       short: cfg.short,
-      deSo: cfg.deSo,
+      deSo: Math.floor(Math.random() * 20) + 1,   // mỗi lần làm bài là một đề khác
       timeLimit: cfg.timeLimit,
       parts: parts,
       total: total
@@ -354,16 +418,23 @@
   }
 
   /* ---------------- Bắt đầu bài thi ---------------- */
+  function clearNameError() {
+    $("#nameError").classList.remove("is-show");
+    $("#inputUser").classList.remove("is-invalid");
+  }
+
   function startExam() {
-    state.name = $("#inputName").value.trim();
-    if (!state.name) {
+    var user = getUser($("#inputUser").value);
+    if (!user) {
       $("#nameError").classList.add("is-show");
-      $("#inputName").classList.add("is-invalid");
-      $("#inputName").focus();
+      $("#inputUser").classList.add("is-invalid");
+      $("#inputUser").focus();
       return;
     }
-    $("#nameError").classList.remove("is-show");
-    $("#inputName").classList.remove("is-invalid");
+    state.user = user.id;
+    state.name = user.label;
+    store.write("lastUser", user.id);
+    clearNameError();
 
     state.subject = state.subject || "toan";
     state.exam = buildExam(state.bank, state.subject);
@@ -406,18 +477,62 @@
     });
 
     var score10 = totalPoints ? (gotPoints / totalPoints) * 10 : 0;
-    var scoreRounded = Math.round(score10 * 10) / 10;
-    var elapsedMin = Math.max(1, Math.round((Date.now() - state.startedAt) / 60000));
+    var now = Date.now();
 
-    // ---- Điền kết quả ----
-    $("#resName").textContent = state.name;
-    $("#resSubject").textContent = "Môn: " + exam.name + " – Lớp 2 – Đề số " + exam.deSo + " – " + exam.bankLabel;
-    $("#resScore").textContent = scoreRounded.toFixed(1).replace(".", ",");
-    $("#resCorrect").textContent = correct + "/" + exam.total;
-    $("#resTime").textContent = elapsedMin + " phút";
+    // Bản ghi của lần thi: dùng để hiện kết quả và lưu vào lịch sử
+    var rec = {
+      id: now.toString(36) + Math.floor(Math.random() * 1296).toString(36),
+      user: state.user,
+      at: now,
+      subject: exam.name,
+      bank: exam.bankLabel,
+      deSo: exam.deSo,
+      score: Math.round(score10 * 10) / 10,
+      correct: correct,
+      total: exam.total,
+      minutes: Math.max(1, Math.round((now - state.startedAt) / 60000)),
+      auto: !!auto,
+      items: all.map(function (q) {
+        return {
+          q: q.text,
+          svg: q.svg || "",
+          user: userText(q, q._user),
+          right: q._ok ? "" : correctText(q),
+          ok: q._ok ? 1 : 0,
+          exp: q.exp
+        };
+      })
+    };
 
-    var comment = getComment(scoreRounded);
-    $("#resComment").textContent = comment.text;
+    var saved = saveRecord(rec);
+    renderResult(rec, false);
+    if (!saved) {
+      $("#saveNote").textContent = "Không lưu được bài này vào lịch sử vì trình duyệt đang chặn hoặc hết chỗ lưu. Hãy bấm “In kết quả” nếu muốn giữ lại.";
+      $("#saveNote").hidden = false;
+    }
+  }
+
+  function fmtScore(n) { return Number(n).toFixed(1).replace(".", ","); }
+
+  function fmtDate(ms) {
+    var d = new Date(ms);
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " lúc " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  /* ---------------- Hiện kết quả (bài vừa làm hoặc bài trong lịch sử) ---------------- */
+  function renderResult(rec, fromHistory) {
+    var user = getUser(rec.user);
+    $("#resName").textContent = user ? user.label : "";
+    $("#resSubject").textContent = "Môn: " + rec.subject + " – Lớp 2 – Đề số " + rec.deSo + " – " + rec.bank;
+    $("#resDate").textContent = "Ngày thi: " + fmtDate(rec.at);
+    $("#resScore").textContent = fmtScore(rec.score);
+    $("#resCorrect").textContent = rec.correct + "/" + rec.total;
+    $("#resTime").textContent = rec.minutes + " phút";
+    $("#saveNote").hidden = true;
+
+    var comment = getComment(rec.score);
+    $("#resComment").textContent = (rec.auto ? "Hết giờ làm bài! Bài thi đã được chấm tự động. " : "") + comment.text;
 
     var circ = $("#scVal");
     var C = 427.26;
@@ -426,39 +541,82 @@
     circ.style.strokeDashoffset = String(C);
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        circ.style.strokeDashoffset = String(C * (1 - Math.min(scoreRounded, 10) / 10));
+        circ.style.strokeDashoffset = String(C * (1 - Math.min(rec.score, 10) / 10));
       });
     });
 
     // ---- Xem lại bài làm ----
-    var host = $("#reviewList");
-    var html = "";
-    var idx = 0;
-    exam.parts.forEach(function (part) {
-      part.questions.forEach(function (q) {
-        idx += 1;
-        var ok = q._ok;
-        html += '<div class="rv">' +
-                  '<div class="rv-head">' +
-                    '<span class="rv-badge ' + (ok ? "ok" : "no") + '">' + idx + '</span>' +
-                    '<span class="rv-text">' + escapeHtml(q.text) + '</span>' +
-                  '</div>' +
-                  (q.svg ? '<div class="q-diagram">' + q.svg + '</div>' : '') +
-                  '<div class="rv-ans">' +
-                    'Bạn chọn: <b class="' + (ok ? "ok" : "no") + '">' + escapeHtml(userText(q, q._user)) + '</b>' +
-                    (ok ? "" : ' &nbsp;|&nbsp; Đáp án đúng: <b class="ok">' + escapeHtml(correctText(q)) + '</b>') +
-                  '</div>' +
-                  (q.exp ? '<div class="rv-exp">Gợi ý: ' + escapeHtml(q.exp) + '</div>' : '') +
-                '</div>';
-      });
-    });
-    host.innerHTML = html;
+    $("#reviewList").innerHTML = rec.items.map(function (it, i) {
+      var cls = it.ok ? "ok" : "no";
+      return '<div class="rv">' +
+               '<div class="rv-head">' +
+                 '<span class="rv-badge ' + cls + '">' + (i + 1) + '</span>' +
+                 '<span class="rv-text">' + escapeHtml(it.q) + '</span>' +
+               '</div>' +
+               (it.svg ? '<div class="q-diagram">' + it.svg + '</div>' : '') +
+               '<div class="rv-ans">' +
+                 'Bạn chọn: <b class="' + cls + '">' + escapeHtml(it.user) + '</b>' +
+                 (it.ok ? "" : ' &nbsp;|&nbsp; Đáp án đúng: <b class="ok">' + escapeHtml(it.right) + '</b>') +
+               '</div>' +
+               (it.exp ? '<div class="rv-exp">Gợi ý: ' + escapeHtml(it.exp) + '</div>' : '') +
+             '</div>';
+    }).join("");
 
+    // Xem từ lịch sử thì chỉ cần nút quay lại và nút in
+    $("#btnAgain").hidden = fromHistory;
+    $("#btnSwitch").hidden = fromHistory;
+    $("#btnResHistory").textContent = fromHistory ? "Quay lại lịch sử" : "Lịch sử thi";
+    state.histUser = rec.user;
     showScreen("screenResult");
+  }
 
-    if (auto) {
-      $("#resComment").textContent = "Hết giờ làm bài! Bài thi đã được chấm tự động. " + comment.text;
+  /* ---------------- Màn lịch sử thi ---------------- */
+  function openHistory(userId) {
+    state.histUser = getUser(userId) ? userId : USERS[0].id;
+    var list = readList(state.histUser);
+
+    $("#userTabs").innerHTML = USERS.map(function (u) {
+      var on = u.id === state.histUser;
+      return '<button type="button" class="user-tab' + (on ? " is-selected" : "") + '" aria-pressed="' + on + '" data-user="' + u.id + '">' +
+               '<span aria-hidden="true">' + u.icon + '</span> ' + escapeHtml(u.label) + '</button>';
+    }).join("");
+
+    var stats = "", rows = "";
+    if (list.length) {
+      var sum = 0, best = 0;
+      list.forEach(function (r) { sum += r.score; best = Math.max(best, r.score); });
+      stats = [["Số lần thi", list.length], ["Điểm trung bình", fmtScore(sum / list.length)], ["Điểm cao nhất", fmtScore(best)]].map(function (s) {
+        return '<div class="si-row"><span>' + s[0] + '</span><b>' + s[1] + '</b></div>';
+      }).join("");
+      rows = list.map(function (r) {
+        return '<div class="hist-row">' +
+                 '<span class="hist-score" style="color:' + getComment(r.score).color + '">' + fmtScore(r.score) + '</span>' +
+                 '<div class="hist-info">' +
+                   '<b>' + escapeHtml(r.subject) + ' – Đề số ' + Number(r.deSo) + '</b>' +
+                   '<span>' + escapeHtml(r.bank) + ' • Đúng ' + Number(r.correct) + '/' + Number(r.total) + ' câu • ' + Number(r.minutes) + ' phút</span>' +
+                   '<span>' + fmtDate(r.at) + '</span>' +
+                 '</div>' +
+                 (r.noDetail ? '<span class="hist-gone">Chỉ còn lưu điểm</span>'
+                             : '<button type="button" class="btn btn-ghost hist-open" data-exam="' + escapeHtml(r.id) + '">Xem lại</button>') +
+               '</div>';
+      }).join("");
+    } else {
+      rows = '<p class="hist-empty">Bạn này chưa có bài thi nào. Làm xong một bài, kết quả sẽ hiện ở đây.</p>';
     }
+    $("#histStats").innerHTML = stats;
+    $("#histList").innerHTML = rows;
+    showScreen("screenHistory");
+  }
+
+  function openRecord(examId) {
+    var rec = readList(state.histUser).filter(function (r) { return r.id === examId; })[0];
+    var items = store.read("exam." + examId, null);
+    if (!rec || !Array.isArray(items)) {
+      window.alert("Không tìm thấy bài làm chi tiết của lần thi này.");
+      return;
+    }
+    rec.items = items;
+    renderResult(rec, true);
   }
 
   function getComment(s) {
@@ -472,12 +630,26 @@
 
   /* ---------------- Sự kiện ---------------- */
   function bindEvents() {
-    // Nhập tên -> xoá lỗi
-    $("#inputName").addEventListener("input", function () {
-      if (this.value.trim()) {
-        $("#nameError").classList.remove("is-show");
-        this.classList.remove("is-invalid");
-      }
+    // Danh sách thí sinh: nhớ bạn đã chọn lần trước
+    var sel = $("#inputUser");
+    sel.innerHTML = '<option value="">– Chọn tên –</option>' + USERS.map(function (u) {
+      return '<option value="' + u.id + '">' + escapeHtml(u.icon + " " + u.label) + '</option>';
+    }).join("");
+    var last = getUser(store.read("lastUser", ""));
+    sel.value = last ? last.id : "";
+    sel.addEventListener("change", function () { if (sel.value) clearNameError(); });
+
+    // Lịch sử thi
+    $("#btnHistory").addEventListener("click", function () { openHistory(sel.value); });
+    $("#btnResHistory").addEventListener("click", function () { openHistory(state.histUser); });
+    $("#btnHistHome").addEventListener("click", function () { showScreen("screenStart"); });
+    $("#userTabs").addEventListener("click", function (e) {
+      var tab = e.target.closest(".user-tab");
+      if (tab) openHistory(tab.getAttribute("data-user"));
+    });
+    $("#histList").addEventListener("click", function (e) {
+      var btn = e.target.closest(".hist-open");
+      if (btn) openRecord(btn.getAttribute("data-exam"));
     });
 
     // Chọn môn
@@ -500,9 +672,6 @@
 
     // Bắt đầu
     $("#btnStart").addEventListener("click", startExam);
-    $("#inputName").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); startExam(); }
-    });
 
     // Chọn đáp án trắc nghiệm (dùng uỷ quyền sự kiện)
     $("#questionList").addEventListener("click", function (e) {
@@ -556,7 +725,6 @@
     // Đổi môn
     $("#btnSwitch").addEventListener("click", function () {
       showScreen("screenStart");
-      $("#inputName").value = state.name;
     });
 
     // In kết quả

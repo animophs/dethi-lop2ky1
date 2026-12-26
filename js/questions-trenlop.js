@@ -68,6 +68,15 @@ function tlPyramid(rows) {
   return tlFig(W, rows.length * 42 + 14, s);
 }
 
+/* --- Đoạn thẳng AB có điểm C ở giữa, chia theo đúng tỉ lệ --- */
+function tlSegment(a, b) {
+  var x = Math.round(20 + 220 * a / (a + b)), s = tlLine(20, 34, 240, 34);
+  s += tlLine(20, 26, 20, 42) + tlLine(x, 26, x, 42) + tlLine(240, 26, 240, 42);
+  s += '<path d="M20 22 Q' + (20 + x) / 2 + " 4 " + x + " 22 M" + x + " 22 Q" + (x + 240) / 2 + ' 4 240 22" fill="none" stroke="#b45309" stroke-width="1.6"/>';
+  s += tlText((20 + x) / 2, 10, a + "cm", 12, "#b45309") + tlText((x + 240) / 2, 10, b + "cm", 12, "#b45309");
+  return tlFig(260, 60, s + tlText(20, 56, "A", 13) + tlText(x, 56, "C", 13) + tlText(240, 56, "B", 13));
+}
+
 /* --- Đường gấp khúc ABCDE (4 đoạn) --- */
 function tlZigzag4(a, b, c, d) {
   var p = [[24, 100], [84, 34], [148, 100], [208, 34], [270, 100]], n = "ABCDE", s = "";
@@ -693,7 +702,866 @@ var EXAMS_TRENLOP = {
 
           { group: "thoigian", q: "Hôm nay là thứ Ba ngày 23 tháng 4. Ngày 1 tháng 5 cùng năm là thứ:",
             options: ["Thứ Tư", "Thứ Ba", "Thứ Năm", "Thứ Hai"], a: 0,
-            exp: "Ngày 30 tháng 4 là thứ Ba. Tháng 4 có 30 ngày nên ngày 1 tháng 5 là thứ Tư." }
+            exp: "Ngày 30 tháng 4 là thứ Ba. Tháng 4 có 30 ngày nên ngày 1 tháng 5 là thứ Tư." },
+
+          /* =====  CÂU THAY SỐ: giữ nguyên dạng đề trên lớp, chỉ đổi số  ===== */
+          { group: "so", q: "Số liền trước của 36 là:",
+            options: ["35", "37", "26", "46"], a: 0,
+            exp: "Số đứng ngay trước 36 là 35." },
+
+          { group: "so", q: "Số liền trước của 61 là:",
+            options: ["60", "62", "51", "71"], a: 0,
+            exp: "Số đứng ngay trước 61 là 60." },
+
+          { group: "so", q: "Số liền trước của 85 là:",
+            options: ["84", "86", "75", "95"], a: 0,
+            exp: "Số đứng ngay trước 85 là 84." },
+
+          { group: "so", q: "Số 86 là số liền trước của số nào?",
+            options: ["87", "85", "88", "76"], a: 0,
+            exp: "86 + 1 = 87 nên 86 là số liền trước của 87." },
+
+          { group: "so", q: "Số 34 là số liền trước của số nào?",
+            options: ["35", "33", "36", "24"], a: 0,
+            exp: "34 + 1 = 35 nên 34 là số liền trước của 35." },
+
+          { group: "so", q: "Số 49 là số liền trước của số nào?",
+            options: ["50", "48", "51", "39"], a: 0,
+            exp: "49 + 1 = 50 nên 49 là số liền trước của 50." },
+
+          { group: "so", q: "Số 89 gồm:",
+            options: ["8 chục và 9 đơn vị", "9 chục và 8 đơn vị", "8 chục và 8 đơn vị", "9 chục và 9 đơn vị"], a: 0,
+            exp: "89 = 8 chục + 9 đơn vị." },
+
+          { group: "so", q: "Số 98 gồm:",
+            options: ["9 chục và 8 đơn vị", "8 chục và 9 đơn vị", "9 chục và 9 đơn vị", "8 chục và 8 đơn vị"], a: 0,
+            exp: "98 = 9 chục + 8 đơn vị." },
+
+          { group: "so", q: "Số 51 gồm:",
+            options: ["5 chục và 1 đơn vị", "1 chục và 5 đơn vị", "5 chục và 5 đơn vị", "1 chục và 1 đơn vị"], a: 0,
+            exp: "51 = 5 chục + 1 đơn vị." },
+
+          { group: "so", q: "Số gồm 2 đơn vị và 3 chục là:",
+            options: ["32", "23", "30", "20"], a: 0,
+            exp: "3 chục + 2 đơn vị = 32." },
+
+          { group: "so", q: "Số gồm 2 đơn vị và 6 chục là:",
+            options: ["62", "26", "60", "20"], a: 0,
+            exp: "6 chục + 2 đơn vị = 62." },
+
+          { group: "so", q: "Số gồm 1 đơn vị và 9 chục là:",
+            options: ["91", "19", "90", "10"], a: 0,
+            exp: "9 chục + 1 đơn vị = 91." },
+
+          { group: "so", q: "Trong số 96, chữ số hàng đơn vị là:",
+            options: ["6", "9", "90", "60"], a: 0,
+            exp: "96 = 9 chục + 6 đơn vị." },
+
+          { group: "so", q: "Trong số 57, chữ số hàng đơn vị là:",
+            options: ["7", "5", "50", "70"], a: 0,
+            exp: "57 = 5 chục + 7 đơn vị." },
+
+          { group: "so", q: "Số tròn chục liền sau của 40 là:",
+            options: ["50", "30", "41", "39"], a: 0,
+            exp: "Các số tròn chục: 30, 40, 50. Số liền sau 40 là 50." },
+
+          { group: "so", q: "Số tròn chục liền sau của 80 là:",
+            options: ["90", "70", "81", "79"], a: 0,
+            exp: "Các số tròn chục: 70, 80, 90. Số liền sau 80 là 90." },
+
+          { group: "so", q: "Sắp xếp các số 86, 72, 69, 29 theo thứ tự từ bé đến lớn:",
+            options: ["29, 69, 72, 86", "86, 72, 69, 29", "29, 72, 69, 86", "69, 29, 72, 86"], a: 0,
+            exp: "So sánh hàng chục: 2 < 6 < 7 < 8." },
+
+          { group: "so", q: "Sắp xếp các số 95, 31, 76, 66 theo thứ tự từ bé đến lớn:",
+            options: ["31, 66, 76, 95", "95, 76, 66, 31", "31, 76, 66, 95", "66, 31, 76, 95"], a: 0,
+            exp: "So sánh hàng chục: 3 < 6 < 7 < 9." },
+
+          { group: "so", q: "Sắp xếp các số 38, 52, 67, 79 theo thứ tự từ lớn đến bé:",
+            options: ["79, 67, 52, 38", "38, 52, 67, 79", "79, 52, 67, 38", "67, 79, 52, 38"], a: 0,
+            exp: "So sánh hàng chục: 7 > 6 > 5 > 3." },
+
+          { group: "so", q: "Sắp xếp các số 97, 58, 69, 49 theo thứ tự từ lớn đến bé:",
+            options: ["97, 69, 58, 49", "49, 58, 69, 97", "97, 58, 69, 49", "69, 97, 58, 49"], a: 0,
+            exp: "So sánh hàng chục: 9 > 6 > 5 > 4." },
+
+          { group: "so", q: "Sắp xếp các số 59, 82, 37, 28 theo thứ tự từ bé đến lớn:",
+            options: ["28, 37, 59, 82", "82, 59, 37, 28", "28, 59, 37, 82", "37, 28, 59, 82"], a: 0,
+            exp: "So sánh hàng chục: 2 < 3 < 5 < 8." },
+
+          { group: "so", q: "Có bao nhiêu số có hai chữ số mà tổng hai chữ số bằng 4?",
+            options: ["4", "3", "5", "6"], a: 0,
+            exp: "Các số là 13, 22, 31, 40 → có 4 số." },
+
+          { group: "so", q: "Có bao nhiêu số có hai chữ số mà tổng hai chữ số bằng 3?",
+            options: ["3", "2", "4", "5"], a: 0,
+            exp: "Các số là 12, 21, 30 → có 3 số." },
+
+          { group: "so", q: "Có bao nhiêu số có hai chữ số mà tổng hai chữ số bằng 8?",
+            options: ["8", "7", "9", "10"], a: 0,
+            exp: "Các số là 17, 26, 35, 44, 53, 62, 71, 80 → có 8 số." },
+
+          { group: "so", q: "Số lớn nhất có hai chữ số mà tổng hai chữ số bằng 7 là:",
+            options: ["70", "61", "52", "16"], a: 0,
+            exp: "Chữ số hàng chục lớn nhất có thể là 7, hàng đơn vị là 0 → số 70." },
+
+          { group: "so", q: "Số lớn nhất có hai chữ số mà tổng hai chữ số bằng 8 là:",
+            options: ["80", "71", "62", "17"], a: 0,
+            exp: "Chữ số hàng chục lớn nhất có thể là 8, hàng đơn vị là 0 → số 80." },
+
+          { group: "so", q: "Số lớn nhất có hai chữ số mà tổng hai chữ số bằng 6 là:",
+            options: ["60", "51", "42", "15"], a: 0,
+            exp: "Chữ số hàng chục lớn nhất có thể là 6, hàng đơn vị là 0 → số 60." },
+
+          { group: "tinh", q: "Hiệu của 82 và 45 là:",
+            options: ["37", "47", "38", "39"], a: 0,
+            exp: "82 − 45 = 37." },
+
+          { group: "tinh", q: "Hiệu của 97 và 68 là:",
+            options: ["29", "39", "38", "49"], a: 0,
+            exp: "97 − 68 = 29." },
+
+          { group: "tinh", q: "Hiệu của 86 và 77 là:",
+            options: ["9", "11", "29", "10"], a: 0,
+            exp: "86 − 77 = 9." },
+
+          { group: "tinh", q: "Tổng của hai số 69 và 16 là:",
+            options: ["85", "87", "75", "86"], a: 0,
+            exp: "69 + 16 = 85." },
+
+          { group: "tinh", q: "Tổng của hai số 24 và 17 là:",
+            options: ["41", "42", "61", "39"], a: 0,
+            exp: "24 + 17 = 41." },
+
+          { group: "tinh", q: "Tổng của hai số 27 và 44 là:",
+            options: ["71", "61", "70", "91"], a: 0,
+            exp: "27 + 44 = 71." },
+
+          { group: "tinh", q: "Số thích hợp điền vào chỗ chấm: … − 26 = 58 là:",
+            options: ["84", "82", "94", "93"], a: 0,
+            exp: "58 + 26 = 84." },
+
+          { group: "tinh", q: "Số thích hợp điền vào chỗ chấm: … − 12 = 28 là:",
+            options: ["40", "39", "30", "49"], a: 0,
+            exp: "28 + 12 = 40." },
+
+          { group: "tinh", q: "Số thích hợp điền vào chỗ chấm: … − 44 = 28 là:",
+            options: ["72", "62", "70", "81"], a: 0,
+            exp: "28 + 44 = 72." },
+
+          { group: "tinh", q: "Kết quả của phép tính 86 − 49 là:",
+            options: ["37", "35", "38", "46"], a: 0,
+            exp: "86 − 49 = 37." },
+
+          { group: "tinh", q: "Kết quả của phép tính 34 + 7 là:",
+            options: ["41", "43", "61", "42"], a: 0,
+            exp: "34 + 7 = 41." },
+
+          { group: "tinh", q: "Kết quả của phép tính 51 + 29 là:",
+            options: ["80", "78", "70", "90"], a: 0,
+            exp: "51 + 29 = 80." },
+
+          { group: "tinh", q: "Kết quả của phép tính 75 − 28 là:",
+            options: ["47", "67", "57", "37"], a: 0,
+            exp: "75 − 28 = 47." },
+
+          { group: "tinh", q: "Kết quả của phép tính 60 + 6 là:",
+            options: ["66", "86", "76", "68"], a: 0,
+            exp: "60 + 6 = 66." },
+
+          { group: "tinh", q: "Kết quả của phép tính 87 − 23 − 48 là:",
+            options: ["16", "6", "14", "18"], a: 0,
+            exp: "87 − 23 = 64; 64 − 48 = 16." },
+
+          { group: "tinh", q: "Kết quả của phép tính 35 + 22 − 22 là:",
+            options: ["35", "25", "33", "37"], a: 0,
+            exp: "35 + 22 = 57; 57 − 22 = 35." },
+
+          { group: "tinh", q: "Kết quả của phép tính 45 + 7 − 25 là:",
+            options: ["27", "37", "26", "47"], a: 0,
+            exp: "45 + 7 = 52; 52 − 25 = 27." },
+
+          { group: "tinh", q: "Kết quả của phép tính 47 − 30 + 24 là:",
+            options: ["41", "43", "42", "31"], a: 0,
+            exp: "47 − 30 = 17; 17 + 24 = 41." },
+
+          { group: "tinh", q: "Kết quả của phép tính 52 − 13 + 25 là:",
+            options: ["64", "54", "63", "84"], a: 0,
+            exp: "52 − 13 = 39; 39 + 25 = 64." },
+
+          { group: "tinh", q: "Kết quả của phép tính 30 − 8 − 14 là:",
+            options: ["8", "17", "10", "9"], a: 0,
+            exp: "30 − 8 = 22; 22 − 14 = 8." },
+
+          { group: "chonpt", q: "Số liền sau của 57 là kết quả của phép tính nào?",
+            options: ["74 − 16", "94 − 26", "87 − 39", "89 − 30"], a: 0,
+            exp: "Số liền sau của 57 là 58; 74 − 16 = 58." },
+
+          { group: "chonpt", q: "Số liền trước của 51 là kết quả của phép tính nào?",
+            options: ["25 + 25", "45 + 15", "88 − 58", "7 + 45"], a: 0,
+            exp: "Số liền trước của 51 là 50; 25 + 25 = 50." },
+
+          { group: "chonpt", q: "Số liền sau của 76 là kết quả của phép tính nào?",
+            options: ["89 − 12", "33 + 42", "97 − 18", "52 + 15"], a: 0,
+            exp: "Số liền sau của 76 là 77; 89 − 12 = 77." },
+
+          { group: "chonpt", q: "Số liền sau của 60 là kết quả của phép tính nào?",
+            options: ["34 + 27", "85 − 22", "93 − 42", "25 + 56"], a: 0,
+            exp: "Số liền sau của 60 là 61; 34 + 27 = 61." },
+
+          { group: "chonpt", q: "Phép tính có kết quả bé nhất là:",
+            options: ["77 − 55", "27 + 47", "28 + 13", "93 − 9"], a: 0,
+            exp: "77 − 55 = 22; 27 + 47 = 74; 28 + 13 = 41; 93 − 9 = 84. Bé nhất là 22." },
+
+          { group: "chonpt", q: "Phép tính có kết quả bé nhất là:",
+            options: ["65 − 41", "17 + 22", "21 + 13", "96 − 47"], a: 0,
+            exp: "65 − 41 = 24; 17 + 22 = 39; 21 + 13 = 34; 96 − 47 = 49. Bé nhất là 24." },
+
+          { group: "chonpt", q: "Phép tính có kết quả lớn nhất là:",
+            options: ["94 − 7", "82 − 40", "56 − 21", "56 − 24"], a: 0,
+            exp: "94 − 7 = 87; 82 − 40 = 42; 56 − 21 = 35; 56 − 24 = 32. Lớn nhất là 87." },
+
+          { group: "chonpt", q: "Phép tính có kết quả lớn nhất là:",
+            options: ["86 − 27", "40 − 13", "75 − 29", "59 − 17"], a: 0,
+            exp: "86 − 27 = 59; 40 − 13 = 27; 75 − 29 = 46; 59 − 17 = 42. Lớn nhất là 59." },
+
+          { group: "chonpt", q: "60 là tổng của hai số nào?",
+            options: ["16 và 44", "45 và 35", "39 và 11", "14 và 56"], a: 0,
+            exp: "16 + 44 = 60; 45 + 35 = 80; 39 + 11 = 50; 14 + 56 = 70." },
+
+          { group: "chonpt", q: "70 là tổng của hai số nào?",
+            options: ["24 và 46", "18 và 53", "39 và 29", "24 và 56"], a: 0,
+            exp: "24 + 46 = 70; 18 + 53 = 71; 39 + 29 = 68; 24 + 56 = 80." },
+
+          { group: "chonpt", q: "75 là tổng của hai số nào?",
+            options: ["53 và 22", "38 và 35", "43 và 34", "20 và 65"], a: 0,
+            exp: "53 + 22 = 75; 38 + 35 = 73; 43 + 34 = 77; 20 + 65 = 85." },
+
+          { group: "chonpt", q: "82 là tổng của hai số nào?",
+            options: ["49 và 33", "15 và 69", "13 và 68", "16 và 76"], a: 0,
+            exp: "49 + 33 = 82; 15 + 69 = 84; 13 + 68 = 81; 16 + 76 = 92." },
+
+          { group: "chonpt", q: "Kết quả của 88 − 51 bằng kết quả của phép tính nào?",
+            options: ["63 − 26", "20 + 7", "16 + 41", "19 + 19"], a: 0,
+            exp: "88 − 51 = 37 và 63 − 26 = 37." },
+
+          { group: "chonpt", q: "Kết quả của 94 − 75 bằng kết quả của phép tính nào?",
+            options: ["12 + 7", "64 − 47", "53 − 32", "6 + 12"], a: 0,
+            exp: "94 − 75 = 19 và 12 + 7 = 19." },
+
+          { group: "chonpt", q: "Kết quả của 59 − 37 bằng kết quả của phép tính nào?",
+            options: ["7 + 15", "24 − 12", "23 + 9", "11 + 13"], a: 0,
+            exp: "59 − 37 = 22 và 7 + 15 = 22." },
+
+          { group: "chonpt", q: "Phép tính nào dưới đây có kết quả đúng?",
+            options: ["18 + 30 = 48", "72 − 37 = 25", "45 + 9 = 64", "40 + 21 = 71"], a: 0,
+            exp: "18 + 30 = 48; 72 − 37 = 35; 45 + 9 = 54; 40 + 21 = 61." },
+
+          { group: "chonpt", q: "Phép tính nào dưới đây có kết quả đúng?",
+            options: ["26 + 13 = 39", "24 + 38 = 52", "31 + 17 = 58", "94 − 15 = 89"], a: 0,
+            exp: "26 + 13 = 39; 24 + 38 = 62; 31 + 17 = 48; 94 − 15 = 79." },
+
+          { group: "chonpt", q: "Phép tính nào dưới đây có kết quả đúng?",
+            options: ["91 − 37 = 54", "93 − 20 = 72", "51 − 26 = 26", "25 + 18 = 42"], a: 0,
+            exp: "91 − 37 = 54; 93 − 20 = 73; 51 − 26 = 25; 25 + 18 = 43." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 39 + 42 … 23 + 59 là:",
+            options: ["<", ">", "=", "Không có"], a: 0,
+            exp: "39 + 42 = 81; 23 + 59 = 82; 81 < 82." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 42 + 38 … 82 + 6 là:",
+            options: ["<", ">", "=", "Không có"], a: 0,
+            exp: "42 + 38 = 80; 82 + 6 = 88; 80 < 88." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 17 + 35 … 18 + 39 là:",
+            options: ["<", ">", "=", "Không có"], a: 0,
+            exp: "17 + 35 = 52; 18 + 39 = 57; 52 < 57." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 14 + 46 … 44 + 6 là:",
+            options: [">", "<", "=", "Không có"], a: 0,
+            exp: "14 + 46 = 60; 44 + 6 = 50; 60 > 50." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 58 + 17 … 18 + 46 là:",
+            options: [">", "<", "=", "Không có"], a: 0,
+            exp: "58 + 17 = 75; 18 + 46 = 64; 75 > 64." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 81 − 35 … 94 − 59 là:",
+            options: [">", "<", "=", "Không có"], a: 0,
+            exp: "81 − 35 = 46; 94 − 59 = 35; 46 > 35." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 71 − 65 … 58 − 52 là:",
+            options: ["=", "<", ">", "Không có"], a: 0,
+            exp: "71 − 65 = 6; 58 − 52 = 6; 6 = 6." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 81 − 25 … 72 − 16 là:",
+            options: ["=", "<", ">", "Không có"], a: 0,
+            exp: "81 − 25 = 56; 72 − 16 = 56; 56 = 56." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 49 + 13 … 90 − 28 là:",
+            options: ["=", "<", ">", "Không có"], a: 0,
+            exp: "49 + 13 = 62; 90 − 28 = 62; 62 = 62." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 25kg + 19kg … 74kg − 28kg là:",
+            options: ["<", ">", "=", "Không có"], a: 0,
+            exp: "25 + 19 = 44; 74 − 28 = 46; 44 < 46." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 36kg + 46kg … 44kg + 28kg là:",
+            options: [">", "<", "=", "Không có"], a: 0,
+            exp: "36 + 46 = 82; 44 + 28 = 72; 82 > 72." },
+
+          { group: "dau", q: "Dấu thích hợp vào chỗ chấm: 19kg + 34kg … 95kg − 42kg là:",
+            options: ["=", "<", ">", "Không có"], a: 0,
+            exp: "19 + 34 = 53; 95 − 42 = 53; 53 = 53." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 80 − 26 < … < 19 + 37 là:",
+            options: ["55", "65", "54", "45"], a: 0,
+            exp: "80 − 26 = 54; 19 + 37 = 56. Số ở giữa là 55." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 17 + 32 < … < 79 − 28 là:",
+            options: ["50", "51", "49", "40"], a: 0,
+            exp: "17 + 32 = 49; 79 − 28 = 51. Số ở giữa là 50." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 14 + 61 < … < 97 − 20 là:",
+            options: ["76", "77", "66", "75"], a: 0,
+            exp: "14 + 61 = 75; 97 − 20 = 77. Số ở giữa là 76." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 28 + 15 < … < 26 + 19 là:",
+            options: ["44", "45", "54", "43"], a: 0,
+            exp: "28 + 15 = 43; 26 + 19 = 45. Số ở giữa là 44." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 11 + 52 < … < 18 + 47 là:",
+            options: ["64", "65", "54", "74"], a: 0,
+            exp: "11 + 52 = 63; 18 + 47 = 65. Số ở giữa là 64." },
+
+          { group: "giua", q: "Số thích hợp điền vào chỗ chấm: 78 − 9 < … < 5 + 66 là:",
+            options: ["70", "80", "71", "60"], a: 0,
+            exp: "78 − 9 = 69; 5 + 66 = 71. Số ở giữa là 70." },
+
+          { group: "giua", q: "Số tròn chục thích hợp điền vào chỗ chấm: 68 < … < 72 là:",
+            options: ["70", "80", "60", "71"], a: 0,
+            exp: "Số tròn chục lớn hơn 68 và bé hơn 72 là 70." },
+
+          { group: "giua", q: "Số tròn chục thích hợp điền vào chỗ chấm: 58 < … < 64 là:",
+            options: ["60", "70", "61", "50"], a: 0,
+            exp: "Số tròn chục lớn hơn 58 và bé hơn 64 là 60." },
+
+          { group: "giua", q: "Số tròn chục thích hợp điền vào chỗ chấm: 36 < … < 47 là:",
+            options: ["40", "41", "30", "39"], a: 0,
+            exp: "Số tròn chục lớn hơn 36 và bé hơn 47 là 40." },
+
+          { group: "giua", q: "Số tròn chục thích hợp điền vào chỗ chấm: 38 < … < 43 là:",
+            options: ["40", "39", "41", "50"], a: 0,
+            exp: "Số tròn chục lớn hơn 38 và bé hơn 43 là 40." },
+
+          { group: "dungsai", q: "Phát biểu “90 − 68 > 5 + 17” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "90 − 68 = 22; 5 + 17 = 22 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “29 + 53 > 89 − 7” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "29 + 53 = 82; 89 − 7 = 82 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “93 − 45 > 71 − 30” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "93 − 45 = 48; 71 − 30 = 41 (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “18 + 47 < 85 − 16” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "18 + 47 = 65; 85 − 16 = 69 (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “15 + 25 < 69 − 29” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "15 + 25 = 40; 69 − 29 = 40 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “74 − 55 = 53 − 27” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "74 − 55 = 19; 53 − 27 = 26 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “19 + 36 < 75 − 20” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "19 + 36 = 55; 75 − 20 = 55 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “67l + 15l = 83l” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "67 + 15 = 82 (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “26l + 5l = 31l” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "26 + 5 = 31 (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “14l + 6l = 20l” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "14 + 6 = 20 (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “Túi gạo 40kg nhẹ hơn túi ngô 59kg” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "40 < 59 nên túi gạo nhẹ hơn túi ngô (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “Túi gạo 8kg nhẹ hơn túi ngô 39kg” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "8 < 39 nên túi gạo nhẹ hơn túi ngô (đúng)." },
+
+          { group: "dungsai", q: "Phát biểu “Túi gạo 13kg nặng hơn túi ngô 48kg” là:",
+            options: ["Đúng", "Sai"], a: 1,
+            exp: "13 < 48 nên túi gạo nhẹ hơn túi ngô (sai)." },
+
+          { group: "dungsai", q: "Phát biểu “18 cân sắt nặng bằng 18kg bông” là:",
+            options: ["Đúng", "Sai"], a: 0,
+            exp: "18 cân sắt = 18 kg, bằng khối lượng 18 kg bông (đúng)." },
+
+          { group: "donvi", q: "Kết quả của phép tính 46kg + 18kg là:",
+            options: ["64kg", "74kg", "66kg", "64l"], a: 0,
+            exp: "46 + 18 = 64 kg." },
+
+          { group: "donvi", q: "Kết quả của phép tính 38kg + 12kg là:",
+            options: ["50kg", "40kg", "60kg", "50l"], a: 0,
+            exp: "38 + 12 = 50 kg." },
+
+          { group: "donvi", q: "Kết quả của phép tính 39cm + 59cm là:",
+            options: ["98cm", "88cm", "96cm", "98dm"], a: 0,
+            exp: "39 + 59 = 98 cm." },
+
+          { group: "donvi", q: "Kết quả của phép tính 81l − 62l là:",
+            options: ["19l", "21l", "18l", "19kg"], a: 0,
+            exp: "81 − 62 = 19 l." },
+
+          { group: "donvi", q: "Kết quả của phép tính 23cm + 19cm là:",
+            options: ["42cm", "40cm", "44cm", "42dm"], a: 0,
+            exp: "23 + 19 = 42 cm." },
+
+          { group: "donvi", q: "Kết quả của phép tính 15cm + 47cm là:",
+            options: ["62cm", "52cm", "61cm", "62dm"], a: 0,
+            exp: "15 + 47 = 62 cm." },
+
+          { group: "donvi", q: "Kết quả của phép tính 77kg − 24kg + 16kg là:",
+            options: ["69kg", "89kg", "79kg", "67kg"], a: 0,
+            exp: "77 − 24 = 53; 53 + 16 = 69 kg." },
+
+          { group: "donvi", q: "Kết quả của phép tính 66cm − 19cm + 24cm là:",
+            options: ["71cm", "73cm", "69cm", "61cm"], a: 0,
+            exp: "66 − 19 = 47; 47 + 24 = 71 cm." },
+
+          { group: "donvi", q: "Kết quả của phép tính 51kg − 32kg − 8kg là:",
+            options: ["11kg", "10kg", "21kg", "1kg"], a: 0,
+            exp: "51 − 32 = 19; 19 − 8 = 11 kg." },
+
+          { group: "donvi", q: "Kết quả của phép tính 81kg − 26kg + 13kg là:",
+            options: ["68kg", "69kg", "67kg", "66kg"], a: 0,
+            exp: "81 − 26 = 55; 55 + 13 = 68 kg." },
+
+          { group: "donvi", q: "Một thanh gỗ dài 64cm, cắt đi 9cm còn lại bao nhiêu?",
+            options: ["55cm", "53cm", "45cm", "64cm"], a: 0,
+            exp: "64 − 9 = 55 cm." },
+
+          { group: "donvi", q: "Một thanh gỗ dài 40cm, cắt đi 13cm còn lại bao nhiêu?",
+            options: ["27cm", "37cm", "26cm", "47cm"], a: 0,
+            exp: "40 − 13 = 27 cm." },
+
+          { group: "donvi", q: "Một thanh gỗ dài 77cm, cắt đi 19cm còn lại bao nhiêu?",
+            options: ["58cm", "67cm", "78cm", "68cm"], a: 0,
+            exp: "77 − 19 = 58 cm." },
+
+          { group: "hinh", q: "Đoạn thẳng AB có AC = 33cm, CB = 27cm. Đoạn thẳng AB dài:",
+            options: ["60cm", "59cm", "69cm", "61cm"], a: 0,
+            svg: tlSegment(33, 27),
+            exp: "AB = AC + CB = 33 + 27 = 60 cm." },
+
+          { group: "hinh", q: "Đoạn thẳng AB có AC = 19cm, CB = 23cm. Đoạn thẳng AB dài:",
+            options: ["42cm", "44cm", "41cm", "62cm"], a: 0,
+            svg: tlSegment(19, 23),
+            exp: "AB = AC + CB = 19 + 23 = 42 cm." },
+
+          { group: "hinh", q: "Đoạn thẳng AB có AC = 46cm, CB = 34cm. Đoạn thẳng AB dài:",
+            options: ["80cm", "79cm", "78cm", "70cm"], a: 0,
+            svg: tlSegment(46, 34),
+            exp: "AB = AC + CB = 46 + 34 = 80 cm." },
+
+          { group: "hinh", q: "Đoạn thẳng AB có AC = 58cm, CB = 38cm. Đoạn thẳng AB dài:",
+            options: ["96cm", "97cm", "86cm", "94cm"], a: 0,
+            svg: tlSegment(58, 38),
+            exp: "AB = AC + CB = 58 + 38 = 96 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc gồm 3 đoạn 7cm, 4cm, 6cm là:",
+            options: ["17cm", "11cm", "10cm", "18cm"], a: 0,
+            svg: svgZigzag("7cm", "4cm", "6cm"),
+            exp: "7 + 4 + 6 = 17 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc gồm 3 đoạn 7cm, 8cm, 3cm là:",
+            options: ["18cm", "15cm", "11cm", "19cm"], a: 0,
+            svg: svgZigzag("7cm", "8cm", "3cm"),
+            exp: "7 + 8 + 3 = 18 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc gồm 3 đoạn 8cm, 5cm, 6cm là:",
+            options: ["19cm", "13cm", "11cm", "20cm"], a: 0,
+            svg: svgZigzag("8cm", "5cm", "6cm"),
+            exp: "8 + 5 + 6 = 19 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc gồm 3 đoạn 2cm, 7cm, 8cm là:",
+            options: ["17cm", "9cm", "15cm", "18cm"], a: 0,
+            svg: svgZigzag("2cm", "7cm", "8cm"),
+            exp: "2 + 7 + 8 = 17 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc gồm 3 đoạn 3cm, 5cm, 7cm là:",
+            options: ["15cm", "8cm", "12cm", "16cm"], a: 0,
+            svg: svgZigzag("3cm", "5cm", "7cm"),
+            exp: "3 + 5 + 7 = 15 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc ABCDE là:",
+            options: ["26cm", "18cm", "25cm", "27cm"], a: 0,
+            svg: tlZigzag4("9cm", "7cm", "2cm", "8cm"),
+            exp: "9 + 7 + 2 + 8 = 26 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc ABCDE là:",
+            options: ["26cm", "18cm", "25cm", "27cm"], a: 0,
+            svg: tlZigzag4("6cm", "4cm", "8cm", "8cm"),
+            exp: "6 + 4 + 8 + 8 = 26 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc ABCDE là:",
+            options: ["19cm", "14cm", "18cm", "20cm"], a: 0,
+            svg: tlZigzag4("3cm", "6cm", "5cm", "5cm"),
+            exp: "3 + 6 + 5 + 5 = 19 cm." },
+
+          { group: "hinh", q: "Độ dài đường gấp khúc ABCDE là:",
+            options: ["21cm", "15cm", "20cm", "22cm"], a: 0,
+            svg: tlZigzag4("3cm", "9cm", "3cm", "6cm"),
+            exp: "3 + 9 + 3 + 6 = 21 cm." },
+
+          { group: "ghepso", q: "Ghép hai trong ba số 5, 1, 0 được các số có hai chữ số là:",
+            options: ["10, 15, 50, 51", "10, 15, 50, 55", "1, 5, 10, 50", "01, 05, 10, 50"], a: 0,
+            exp: "Các số ghép được: 10, 15, 50, 51 (không viết số 0 ở đầu)." },
+
+          { group: "ghepso", q: "Ghép hai trong ba số 9, 5, 0 được các số có hai chữ số là:",
+            options: ["50, 59, 90, 95", "50, 59, 90, 99", "5, 9, 50, 90", "05, 09, 50, 90"], a: 0,
+            exp: "Các số ghép được: 50, 59, 90, 95 (không viết số 0 ở đầu)." },
+
+          { group: "ghepso", q: "Ghép hai trong ba số 9, 8, 0 được các số có hai chữ số là:",
+            options: ["80, 89, 90, 98", "80, 89, 90, 99", "8, 9, 80, 90", "08, 09, 80, 90"], a: 0,
+            exp: "Các số ghép được: 80, 89, 90, 98 (không viết số 0 ở đầu)." },
+
+          { group: "ghepso", q: "Ghép hai trong ba số 9, 7, 0 được các số có hai chữ số là:",
+            options: ["70, 79, 90, 97", "70, 79, 90, 99", "7, 9, 70, 90", "07, 09, 70, 90"], a: 0,
+            exp: "Các số ghép được: 70, 79, 90, 97 (không viết số 0 ở đầu)." },
+
+          { group: "ghepso", q: "Ghép hai trong ba số 5, 9, 0 được các số có hai chữ số là:",
+            options: ["50, 59, 90, 95", "50, 59, 90, 99", "5, 9, 50, 90", "05, 09, 50, 90"], a: 0,
+            exp: "Các số ghép được: 50, 59, 90, 95 (không viết số 0 ở đầu)." },
+
+          { group: "ghepso", q: "Hiệu của số lớn nhất và số bé nhất trong các số có hai chữ số ghép từ 8, 2, 0 là:",
+            options: ["62", "61", "52", "64"], a: 0,
+            exp: "Số lớn nhất là 82, số bé nhất là 20 → hiệu = 82 − 20 = 62." },
+
+          { group: "ghepso", q: "Hiệu của số lớn nhất và số bé nhất trong các số có hai chữ số ghép từ 3, 4, 0 là:",
+            options: ["13", "11", "22", "3"], a: 0,
+            exp: "Số lớn nhất là 43, số bé nhất là 30 → hiệu = 43 − 30 = 13." },
+
+          { group: "ghepso", q: "Hiệu của số lớn nhất và số bé nhất trong các số có hai chữ số ghép từ 3, 5, 0 là:",
+            options: ["23", "33", "13", "43"], a: 0,
+            exp: "Số lớn nhất là 53, số bé nhất là 30 → hiệu = 53 − 30 = 23." },
+
+          { group: "ghepso", q: "Hiệu của số lớn nhất và số bé nhất trong các số có hai chữ số ghép từ 3, 9, 0 là:",
+            options: ["63", "65", "83", "53"], a: 0,
+            exp: "Số lớn nhất là 93, số bé nhất là 30 → hiệu = 93 − 30 = 63." },
+
+          { group: "ghepso", q: "Hiệu của số lớn nhất và số bé nhất trong các số có hai chữ số ghép từ 9, 3, 0 là:",
+            options: ["63", "53", "83", "73"], a: 0,
+            exp: "Số lớn nhất là 93, số bé nhất là 30 → hiệu = 93 − 30 = 63." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["83", "84", "82", "85"], a: 0,
+            svg: tlNumberLine(80, 90, [80, 81, 82, 88, 89, 90], 83),
+            exp: "Đếm tiếp trên tia số từ 82: 83." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["40", "41", "39", "42"], a: 0,
+            svg: tlNumberLine(35, 45, [35, 36, 37, 43, 44, 45], 40),
+            exp: "Đếm tiếp trên tia số từ 37: 38, 39, 40." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["64", "65", "63", "66"], a: 0,
+            svg: tlNumberLine(60, 70, [60, 61, 62, 68, 69, 70], 64),
+            exp: "Đếm tiếp trên tia số từ 62: 63, 64." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["77", "78", "76", "79"], a: 0,
+            svg: tlNumberLine(70, 80, [70, 71, 72, 78, 79, 80], 77),
+            exp: "Đếm tiếp trên tia số từ 72: 73, 74, 75, 76, 77." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["25", "26", "24", "27"], a: 0,
+            svg: tlNumberLine(20, 30, [20, 21, 22, 28, 29, 30], 25),
+            exp: "Đếm tiếp trên tia số từ 22: 23, 24, 25." },
+
+          { group: "tiaso", q: "Số thích hợp thay cho dấu ? trên tia số là:",
+            options: ["91", "92", "90", "93"], a: 0,
+            svg: tlNumberLine(85, 95, [85, 86, 87, 93, 94, 95], 91),
+            exp: "Đếm tiếp trên tia số từ 87: 88, 89, 90, 91." },
+
+          { group: "tiaso", q: "Số thích hợp điền vào chỗ chấm của dãy số: 60; 61; 62; 63; …; 65; 66 là:",
+            options: ["64", "65", "63", "66"], a: 0,
+            exp: "Dãy tăng dần 1: 60, 61, 62, 63, 64, 65, 66." },
+
+          { group: "tiaso", q: "Số thích hợp điền vào chỗ chấm của dãy số: 64; 65; 66; 67; 68; …; 70 là:",
+            options: ["69", "70", "68", "71"], a: 0,
+            exp: "Dãy tăng dần 1: 64, 65, 66, 67, 68, 69, 70." },
+
+          { group: "tiaso", q: "Số thích hợp điền vào chỗ chấm của dãy số: 44; 45; 46; 47; 48; …; 50 là:",
+            options: ["49", "50", "48", "51"], a: 0,
+            exp: "Dãy tăng dần 1: 44, 45, 46, 47, 48, 49, 50." },
+
+          { group: "tiaso", q: "Số thích hợp điền vào chỗ chấm của dãy số: 23; 24; 25; 26; 27; …; 29 là:",
+            options: ["28", "29", "27", "30"], a: 0,
+            exp: "Dãy tăng dần 1: 23, 24, 25, 26, 27, 28, 29." },
+
+          { group: "tiaso", q: "Số thích hợp điền vào chỗ chấm của dãy số: 85; 86; 87; 88; …; 90; 91 là:",
+            options: ["89", "90", "88", "91"], a: 0,
+            exp: "Dãy tăng dần 1: 85, 86, 87, 88, 89, 90, 91." },
+
+          { group: "can", q: "Con chó nặng bao nhiêu ki-lô-gam?",
+            options: ["9kg", "7kg", "2kg", "10kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "7kg"] }, { left: ["Gà"], right: ["1kg", "1kg"] }]),
+            exp: "Con gà nặng 2kg; con chó nặng 2 + 7 = 9 kg." },
+
+          { group: "can", q: "Con chó nặng bao nhiêu ki-lô-gam?",
+            options: ["8kg", "7kg", "1kg", "9kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "7kg"] }, { left: ["Gà"], right: ["1kg"] }]),
+            exp: "Con gà nặng 1kg; con chó nặng 1 + 7 = 8 kg." },
+
+          { group: "can", q: "Con chó nặng bao nhiêu ki-lô-gam?",
+            options: ["11kg", "8kg", "3kg", "12kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "8kg"] }, { left: ["Gà"], right: ["1kg", "1kg", "1kg"] }]),
+            exp: "Con gà nặng 3kg; con chó nặng 3 + 8 = 11 kg." },
+
+          { group: "can", q: "Con chó nặng hơn con gà bao nhiêu ki-lô-gam?",
+            options: ["9kg", "3kg", "12kg", "10kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "9kg"] }, { left: ["Gà"], right: ["1kg", "1kg", "1kg"] }]),
+            exp: "Gà nặng 3kg, chó nặng 12kg; 12 − 3 = 9 kg." },
+
+          { group: "can", q: "Con chó nặng bao nhiêu ki-lô-gam?",
+            options: ["4kg", "3kg", "1kg", "5kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "3kg"] }, { left: ["Gà"], right: ["1kg"] }]),
+            exp: "Con gà nặng 1kg; con chó nặng 1 + 3 = 4 kg." },
+
+          { group: "can", q: "Con chó nặng hơn con gà bao nhiêu ki-lô-gam?",
+            options: ["6kg", "1kg", "7kg", "8kg"], a: 0,
+            svg: svgBalance([{ left: ["Chó"], right: ["Gà", "6kg"] }, { left: ["Gà"], right: ["1kg"] }]),
+            exp: "Gà nặng 1kg, chó nặng 7kg; 7 − 1 = 6 kg." },
+
+          { group: "can", q: "Quả dưa hấu nặng bao nhiêu ki-lô-gam? (Biết 2 quả lê nặng 2kg)",
+            options: ["11kg", "9kg", "2kg", "12kg"], a: 0,
+            svg: svgBalance([{ left: ["Dưa"], right: ["Lê", "Lê", "9kg"] }]),
+            exp: "Dưa hấu = 2 quả lê + 9kg = 2 + 9 = 11 kg." },
+
+          { group: "can", q: "Quả dưa hấu nặng bao nhiêu ki-lô-gam? (Biết 2 quả lê nặng 2kg)",
+            options: ["8kg", "6kg", "2kg", "9kg"], a: 0,
+            svg: svgBalance([{ left: ["Dưa"], right: ["Lê", "Lê", "6kg"] }]),
+            exp: "Dưa hấu = 2 quả lê + 6kg = 2 + 6 = 8 kg." },
+
+          { group: "can", q: "Quả dưa hấu nặng bao nhiêu ki-lô-gam? (Biết 2 quả lê nặng 2kg)",
+            options: ["7kg", "5kg", "2kg", "8kg"], a: 0,
+            svg: svgBalance([{ left: ["Dưa"], right: ["Lê", "Lê", "5kg"] }]),
+            exp: "Dưa hấu = 2 quả lê + 5kg = 2 + 5 = 7 kg." },
+
+          { group: "ten", q: "Trong phép tính 52 − 23 = 29, số 29 được gọi là:",
+            options: ["Hiệu", "Số bị trừ", "Số trừ", "Tổng"], a: 0,
+            exp: "Kết quả của phép trừ gọi là hiệu." },
+
+          { group: "ten", q: "Trong phép tính 72 − 64 = 8, số 64 được gọi là:",
+            options: ["Số trừ", "Số bị trừ", "Hiệu", "Tổng"], a: 0,
+            exp: "Số đứng sau dấu trừ gọi là số trừ." },
+
+          { group: "ten", q: "Trong phép tính 91 − 68 = 23, số 68 được gọi là:",
+            options: ["Số trừ", "Số bị trừ", "Hiệu", "Tổng"], a: 0,
+            exp: "Số đứng sau dấu trừ gọi là số trừ." },
+
+          { group: "ten", q: "Trong phép tính 95 − 49 = 46, số 46 được gọi là:",
+            options: ["Hiệu", "Số bị trừ", "Số trừ", "Tổng"], a: 0,
+            exp: "Kết quả của phép trừ gọi là hiệu." },
+
+          { group: "ten", q: "Trong phép tính 91 − 17 = 74, số 91 được gọi là:",
+            options: ["Số bị trừ", "Số trừ", "Hiệu", "Tổng"], a: 0,
+            exp: "Số đứng trước dấu trừ gọi là số bị trừ." },
+
+          { group: "ten", q: "Trong phép tính 55 = 26 + 29, số 26 được gọi là:",
+            options: ["Số hạng", "Tổng", "Hiệu", "Số bị trừ"], a: 0,
+            exp: "Các số cộng lại gọi là số hạng." },
+
+          { group: "ten", q: "Trong phép tính 91 = 39 + 52, số 39 được gọi là:",
+            options: ["Số hạng", "Tổng", "Hiệu", "Số bị trừ"], a: 0,
+            exp: "Các số cộng lại gọi là số hạng." },
+
+          { group: "ten", q: "Trong phép tính 62 = 29 + 33, số 29 được gọi là:",
+            options: ["Số hạng", "Tổng", "Hiệu", "Số bị trừ"], a: 0,
+            exp: "Các số cộng lại gọi là số hạng." },
+
+          { group: "ten", q: "Trong phép tính 65 = 47 + 18, số 65 được gọi là:",
+            options: ["Tổng", "Số hạng", "Hiệu", "Số bị trừ"], a: 0,
+            exp: "Kết quả của phép cộng gọi là tổng." },
+
+          { group: "ten", q: "Phép tính 38 + 36 = 74 có các số hạng là:",
+            options: ["38 và 36", "38 và 74", "36 và 74", "74"], a: 0,
+            exp: "Các số cộng lại (38 và 36) gọi là số hạng." },
+
+          { group: "ten", q: "Phép tính 29 + 19 = 48 có các số hạng là:",
+            options: ["29 và 19", "29 và 48", "19 và 48", "48"], a: 0,
+            exp: "Các số cộng lại (29 và 19) gọi là số hạng." },
+
+          { group: "ten", q: "Phép tính 46 + 28 = 74 có các số hạng là:",
+            options: ["46 và 28", "46 và 74", "28 và 74", "74"], a: 0,
+            exp: "Các số cộng lại (46 và 28) gọi là số hạng." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["3 giờ 30 phút", "4 giờ 30 phút", "6 giờ 3 phút", "3 giờ 6 phút"], a: 0,
+            svg: svgClock(3, 30),
+            exp: "Kim giờ ở giữa 3 và 4, kim phút chỉ vào 6 → 3 giờ 30 phút." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["8 giờ 30 phút", "9 giờ 30 phút", "6 giờ 8 phút", "8 giờ 6 phút"], a: 0,
+            svg: svgClock(8, 30),
+            exp: "Kim giờ ở giữa 8 và 9, kim phút chỉ vào 6 → 8 giờ 30 phút." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["2 giờ 30 phút", "3 giờ 30 phút", "6 giờ 2 phút", "2 giờ 6 phút"], a: 0,
+            svg: svgClock(2, 30),
+            exp: "Kim giờ ở giữa 2 và 3, kim phút chỉ vào 6 → 2 giờ 30 phút." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["4 giờ 30 phút", "5 giờ 30 phút", "6 giờ 4 phút", "4 giờ 6 phút"], a: 0,
+            svg: svgClock(4, 30),
+            exp: "Kim giờ ở giữa 4 và 5, kim phút chỉ vào 6 → 4 giờ 30 phút." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["12 giờ 30 phút", "1 giờ 30 phút", "6 giờ 12 phút", "12 giờ 6 phút"], a: 0,
+            svg: svgClock(12, 30),
+            exp: "Kim giờ ở giữa 12 và 1, kim phút chỉ vào 6 → 12 giờ 30 phút." },
+
+          { group: "dongho", q: "Đồng hồ bên chỉ lúc mấy giờ?",
+            options: ["5 giờ 30 phút", "6 giờ 30 phút", "6 giờ 5 phút", "5 giờ 6 phút"], a: 0,
+            svg: svgClock(5, 30),
+            exp: "Kim giờ ở giữa 5 và 6, kim phút chỉ vào 6 → 5 giờ 30 phút." },
+
+          { group: "dongho", q: "Bây giờ là buổi chiều. Viết theo kiểu 24 giờ, đồng hồ bên chỉ:",
+            options: ["15 giờ 30 phút", "3 giờ 30 phút", "15 giờ 6 phút", "3 giờ 6 phút"], a: 0,
+            svg: svgClock(3, 30),
+            exp: "Đồng hồ chỉ 3 giờ 30 phút; buổi chiều là 15 giờ 30 phút." },
+
+          { group: "dongho", q: "Bây giờ là buổi chiều. Viết theo kiểu 24 giờ, đồng hồ bên chỉ:",
+            options: ["13 giờ 30 phút", "1 giờ 30 phút", "13 giờ 6 phút", "1 giờ 6 phút"], a: 0,
+            svg: svgClock(1, 30),
+            exp: "Đồng hồ chỉ 1 giờ 30 phút; buổi chiều là 13 giờ 30 phút." },
+
+          { group: "dongho", q: "Bây giờ là buổi chiều. Viết theo kiểu 24 giờ, đồng hồ bên chỉ:",
+            options: ["14 giờ 30 phút", "2 giờ 30 phút", "14 giờ 6 phút", "2 giờ 6 phút"], a: 0,
+            svg: svgClock(2, 30),
+            exp: "Đồng hồ chỉ 2 giờ 30 phút; buổi chiều là 14 giờ 30 phút." },
+
+          { group: "dongho", q: "Vào buổi chiều, đồng hồ bên chỉ cùng thời gian với đồng hồ điện tử nào?",
+            options: ["13:00", "23:00", "20:00", "18:00"], a: 0,
+            svg: svgClock(1, 0),
+            exp: "1 giờ chiều = 13 giờ." },
+
+          { group: "dongho", q: "Vào buổi chiều, đồng hồ bên chỉ cùng thời gian với đồng hồ điện tử nào?",
+            options: ["15:00", "22:00", "16:00", "18:00"], a: 0,
+            svg: svgClock(3, 0),
+            exp: "3 giờ chiều = 15 giờ." },
+
+          { group: "dongho", q: "Vào buổi tối, đồng hồ bên chỉ cùng thời gian với đồng hồ điện tử nào?",
+            options: ["22:00", "14:00", "17:00", "18:00"], a: 0,
+            svg: svgClock(10, 0),
+            exp: "10 giờ tối = 22 giờ." },
+
+          { group: "dongho", q: "Vào buổi tối, đồng hồ bên chỉ cùng thời gian với đồng hồ điện tử nào?",
+            options: ["21:00", "17:00", "23:00", "14:00"], a: 0,
+            svg: svgClock(9, 0),
+            exp: "9 giờ tối = 21 giờ." },
+
+          { group: "dongho", q: "Vào buổi chiều, đồng hồ bên chỉ cùng thời gian với đồng hồ điện tử nào?",
+            options: ["17:00", "22:00", "20:00", "23:00"], a: 0,
+            svg: svgClock(5, 0),
+            exp: "5 giờ chiều = 17 giờ." },
+
+          { group: "thoigian", q: "15 giờ còn được gọi là:",
+            options: ["3 giờ chiều", "3 giờ sáng", "5 giờ chiều", "15 giờ chiều"], a: 0,
+            exp: "15 − 12 = 3 → 3 giờ chiều." },
+
+          { group: "thoigian", q: "23 giờ còn được gọi là:",
+            options: ["11 giờ đêm", "11 giờ sáng", "10 giờ tối", "23 giờ đêm"], a: 0,
+            exp: "23 − 12 = 11 → 11 giờ đêm." },
+
+          { group: "thoigian", q: "20 giờ còn được gọi là:",
+            options: ["8 giờ tối", "8 giờ sáng", "10 giờ tối", "20 giờ tối"], a: 0,
+            exp: "20 − 12 = 8 → 8 giờ tối." },
+
+          { group: "thoigian", q: "18 giờ còn được gọi là:",
+            options: ["6 giờ tối", "6 giờ sáng", "8 giờ tối", "18 giờ tối"], a: 0,
+            exp: "18 − 12 = 6 → 6 giờ tối." },
+
+          { group: "thoigian", q: "13 giờ còn được gọi là:",
+            options: ["1 giờ chiều", "1 giờ sáng", "3 giờ chiều", "13 giờ chiều"], a: 0,
+            exp: "13 − 12 = 1 → 1 giờ chiều." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Bảy ngày 19 tháng 5. Thứ Bảy tuần sau là ngày:",
+            options: ["26 tháng 5", "27 tháng 5", "28 tháng 5", "25 tháng 5"], a: 0,
+            exp: "19 + 7 = 26 → ngày 26 tháng 5." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Năm ngày 13 tháng 1. Thứ Năm tuần trước là ngày:",
+            options: ["6 tháng 1", "7 tháng 1", "8 tháng 1", "5 tháng 1"], a: 0,
+            exp: "13 − 7 = 6 → ngày 6 tháng 1." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Bảy ngày 18 tháng 12. Thứ Bảy tuần sau là ngày:",
+            options: ["25 tháng 12", "26 tháng 12", "27 tháng 12", "24 tháng 12"], a: 0,
+            exp: "18 + 7 = 25 → ngày 25 tháng 12." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Năm ngày 10 tháng 7. Thứ Năm tuần sau là ngày:",
+            options: ["17 tháng 7", "18 tháng 7", "19 tháng 7", "16 tháng 7"], a: 0,
+            exp: "10 + 7 = 17 → ngày 17 tháng 7." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Sáu ngày 13 tháng 8. Thứ Sáu tuần trước là ngày:",
+            options: ["6 tháng 8", "7 tháng 8", "8 tháng 8", "5 tháng 8"], a: 0,
+            exp: "13 − 7 = 6 → ngày 6 tháng 8." },
+
+          { group: "thoigian", q: "Ngày 11 tháng 3 là thứ Bảy. Ngày 19 tháng 3 là:",
+            options: ["Chủ nhật", "Thứ Hai", "Thứ Bảy", "Thứ Ba"], a: 0,
+            exp: "Từ 11 đến 19 là 8 ngày; 8 = 7 + 1 nên đếm thêm 1 ngày: chủ nhật." },
+
+          { group: "thoigian", q: "Ngày 14 tháng 1 là thứ Năm. Ngày 22 tháng 1 là:",
+            options: ["Thứ Sáu", "Thứ Bảy", "Thứ Năm", "Chủ nhật"], a: 0,
+            exp: "Từ 14 đến 22 là 8 ngày; 8 = 7 + 1 nên đếm thêm 1 ngày: thứ Sáu." },
+
+          { group: "thoigian", q: "Ngày 7 tháng 9 là thứ Bảy. Ngày 15 tháng 9 là:",
+            options: ["Chủ nhật", "Thứ Hai", "Thứ Bảy", "Thứ Ba"], a: 0,
+            exp: "Từ 7 đến 15 là 8 ngày; 8 = 7 + 1 nên đếm thêm 1 ngày: chủ nhật." },
+
+          { group: "thoigian", q: "Ngày 7 tháng 9 là thứ Năm. Ngày 17 tháng 9 là:",
+            options: ["Chủ nhật", "Thứ Hai", "Thứ Bảy", "Thứ Ba"], a: 0,
+            exp: "Từ 7 đến 17 là 10 ngày; 10 = 7 + 3 nên đếm thêm 3 ngày: chủ nhật." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Tư ngày 25 tháng 11. Ngày 1 tháng 12 cùng năm là:",
+            options: ["Thứ Ba", "Thứ Tư", "Thứ Hai", "Thứ Năm"], a: 0,
+            exp: "Tháng 11 có 30 ngày nên từ ngày 25 tháng 11 đến ngày 1 tháng 12 là 6 ngày → thứ Ba." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Tư ngày 25 tháng 9. Ngày 1 tháng 10 cùng năm là:",
+            options: ["Thứ Ba", "Thứ Tư", "Thứ Hai", "Thứ Năm"], a: 0,
+            exp: "Tháng 9 có 30 ngày nên từ ngày 25 tháng 9 đến ngày 1 tháng 10 là 6 ngày → thứ Ba." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Bảy ngày 25 tháng 3. Ngày 1 tháng 4 cùng năm là:",
+            options: ["Thứ Bảy", "Chủ nhật", "Thứ Sáu", "Thứ Hai"], a: 0,
+            exp: "Tháng 3 có 31 ngày nên từ ngày 25 tháng 3 đến ngày 1 tháng 4 là 7 ngày → thứ Bảy." },
+
+          { group: "thoigian", q: "Hôm nay là thứ Hai ngày 25 tháng 4. Ngày 1 tháng 5 cùng năm là:",
+            options: ["Chủ nhật", "Thứ Hai", "Thứ Bảy", "Thứ Ba"], a: 0,
+            exp: "Tháng 4 có 30 ngày nên từ ngày 25 tháng 4 đến ngày 1 tháng 5 là 6 ngày → chủ nhật." },
+
+          { group: "thoigian", q: "Tuấn đến trường lúc 7 giờ sáng và về nhà lúc 3 giờ chiều. Tuấn ở trường bao nhiêu giờ?",
+            options: ["8 giờ", "4 giờ", "9 giờ", "7 giờ"], a: 0,
+            exp: "3 giờ chiều = 15 giờ; 15 − 7 = 8 giờ." },
+
+          { group: "thoigian", q: "Tuấn đến trường lúc 6 giờ sáng và về nhà lúc 4 giờ chiều. Tuấn ở trường bao nhiêu giờ?",
+            options: ["10 giờ", "2 giờ", "11 giờ", "9 giờ"], a: 0,
+            exp: "4 giờ chiều = 16 giờ; 16 − 6 = 10 giờ." },
+
+          { group: "thoigian", q: "Tuấn đến trường lúc 6 giờ sáng và về nhà lúc 5 giờ chiều. Tuấn ở trường bao nhiêu giờ?",
+            options: ["11 giờ", "1 giờ", "12 giờ", "10 giờ"], a: 0,
+            exp: "5 giờ chiều = 17 giờ; 17 − 6 = 11 giờ." }
         ]
       },
 
@@ -971,7 +1839,509 @@ var EXAMS_TRENLOP = {
             type: "number", a: 47, exp: "38 + 9 = 47." },
 
           { group: "btnguoc", q: "Số bị trừ là số lớn nhất có hai chữ số khác nhau, số trừ là số liền trước của 54. Hiệu là:",
-            type: "number", a: 45, exp: "Số bị trừ là 98, số trừ là 53; 98 − 53 = 45." }
+            type: "number", a: 45, exp: "Số bị trừ là 98, số trừ là 53; 98 − 53 = 45." },
+
+          /* =====  CÂU THAY SỐ: giữ nguyên dạng đề trên lớp, chỉ đổi số  ===== */
+          { group: "datinh", q: "Tính: 74 − 38 = …",
+            type: "number", a: 36, exp: "74 − 38 = 36." },
+
+          { group: "datinh", q: "Tính: 74 − 6 = …",
+            type: "number", a: 68, exp: "74 − 6 = 68." },
+
+          { group: "datinh", q: "Tính: 28 − 14 = …",
+            type: "number", a: 14, exp: "28 − 14 = 14." },
+
+          { group: "datinh", q: "Tính: 97 − 58 = …",
+            type: "number", a: 39, exp: "97 − 58 = 39." },
+
+          { group: "datinh", q: "Tính: 91 − 57 = …",
+            type: "number", a: 34, exp: "91 − 57 = 34." },
+
+          { group: "datinh", q: "Tính: 35 + 56 = …",
+            type: "number", a: 91, exp: "35 + 56 = 91." },
+
+          { group: "datinh", q: "Tính: 15 + 37 = …",
+            type: "number", a: 52, exp: "15 + 37 = 52." },
+
+          { group: "datinh", q: "Tính: 47 + 25 = …",
+            type: "number", a: 72, exp: "47 + 25 = 72." },
+
+          { group: "datinh", q: "Tính: 38 + 12 = …",
+            type: "number", a: 50, exp: "38 + 12 = 50." },
+
+          { group: "datinh", q: "Tính: 73 − 19 = …",
+            type: "number", a: 54, exp: "73 − 19 = 54." },
+
+          { group: "datinh", q: "Tính: 55 + 35 = …",
+            type: "number", a: 90, exp: "55 + 35 = 90." },
+
+          { group: "datinh", q: "Tính: 83 + 8 = …",
+            type: "number", a: 91, exp: "83 + 8 = 91." },
+
+          { group: "datinh", q: "Tính: 43 − 34 = …",
+            type: "number", a: 9, exp: "43 − 34 = 9." },
+
+          { group: "datinh", q: "Tính: 75 − 6 = …",
+            type: "number", a: 69, exp: "75 − 6 = 69." },
+
+          { group: "datinh", q: "Tính: 81 − 54 = …",
+            type: "number", a: 27, exp: "81 − 54 = 27." },
+
+          { group: "datinh", q: "Tính: 80 − 44 = …",
+            type: "number", a: 36, exp: "80 − 44 = 36." },
+
+          { group: "datinh", q: "Tính: 90 − 64 = …",
+            type: "number", a: 26, exp: "90 − 64 = 26." },
+
+          { group: "datinh", q: "Tính: 36 + 29 = …",
+            type: "number", a: 65, exp: "36 + 29 = 65." },
+
+          { group: "datinh", q: "Tính: 87 − 48 = …",
+            type: "number", a: 39, exp: "87 − 48 = 39." },
+
+          { group: "datinh", q: "Tính: 36 − 18 = …",
+            type: "number", a: 18, exp: "36 − 18 = 18." },
+
+          { group: "datinh", q: "Tính: 36 − 5 = …",
+            type: "number", a: 31, exp: "36 − 5 = 31." },
+
+          { group: "datinh", q: "Tính: 63 − 56 = …",
+            type: "number", a: 7, exp: "63 − 56 = 7." },
+
+          { group: "datinh", q: "Tính: 42 + 18 = …",
+            type: "number", a: 60, exp: "42 + 18 = 60." },
+
+          { group: "datinh", q: "Tính: 70 − 6 = …",
+            type: "number", a: 64, exp: "70 − 6 = 64." },
+
+          { group: "bt", q: "Tính: 79cm − 36cm + 7cm = … cm",
+            type: "number", a: 50, exp: "79 − 36 = 43; 43 + 7 = 50 cm." },
+
+          { group: "bt", q: "Tính: 51l + 22l − 48l = … l",
+            type: "number", a: 25, exp: "51 + 22 = 73; 73 − 48 = 25 l." },
+
+          { group: "bt", q: "Tính: 73 − 20 + 32 = …",
+            type: "number", a: 85, exp: "73 − 20 = 53; 53 + 32 = 85." },
+
+          { group: "bt", q: "Tính: 56cm + 33cm − 26cm = … cm",
+            type: "number", a: 63, exp: "56 + 33 = 89; 89 − 26 = 63 cm." },
+
+          { group: "bt", q: "Tính: 68kg + 8kg − 9kg = … kg",
+            type: "number", a: 67, exp: "68 + 8 = 76; 76 − 9 = 67 kg." },
+
+          { group: "bt", q: "Tính: 64 − 17 − 34 = …",
+            type: "number", a: 13, exp: "64 − 17 = 47; 47 − 34 = 13." },
+
+          { group: "bt", q: "Tính: 69kg − 31kg − 33kg = … kg",
+            type: "number", a: 5, exp: "69 − 31 = 38; 38 − 33 = 5 kg." },
+
+          { group: "bt", q: "Tính: 76kg − 18kg + 10kg = … kg",
+            type: "number", a: 68, exp: "76 − 18 = 58; 58 + 10 = 68 kg." },
+
+          { group: "bt", q: "Tính: 84cm − 42cm − 12cm = … cm",
+            type: "number", a: 30, exp: "84 − 42 = 42; 42 − 12 = 30 cm." },
+
+          { group: "bt", q: "Tính: 74l − 24l + 45l = … l",
+            type: "number", a: 95, exp: "74 − 24 = 50; 50 + 45 = 95 l." },
+
+          { group: "bt", q: "Tính: 85 − 7 − 37 = …",
+            type: "number", a: 41, exp: "85 − 7 = 78; 78 − 37 = 41." },
+
+          { group: "bt", q: "Tính: 67 − 44 + 28 = …",
+            type: "number", a: 51, exp: "67 − 44 = 23; 23 + 28 = 51." },
+
+          { group: "bt", q: "Tính: 53 − 19 + 44 = …",
+            type: "number", a: 78, exp: "53 − 19 = 34; 34 + 44 = 78." },
+
+          { group: "bt", q: "Tính: 53cm − 6cm + 15cm = … cm",
+            type: "number", a: 62, exp: "53 − 6 = 47; 47 + 15 = 62 cm." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: 12 − … = 5 là:",
+            type: "number", a: 7, exp: "12 − 5 = 7." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 6 + 8 = 19 là:",
+            type: "number", a: 17, exp: "19 + 6 − 8 = 17." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: 17 − … = 12 là:",
+            type: "number", a: 5, exp: "17 − 12 = 5." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: 16 − … = 13 là:",
+            type: "number", a: 3, exp: "16 − 13 = 3." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … + 6 = 13 là:",
+            type: "number", a: 7, exp: "13 − 6 = 7." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … + 8 = 15 là:",
+            type: "number", a: 7, exp: "15 − 8 = 7." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 8 + 5 = 17 là:",
+            type: "number", a: 20, exp: "17 + 8 − 5 = 20." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 3 + 6 = 39 là:",
+            type: "number", a: 36, exp: "39 + 3 − 6 = 36." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 9 + 3 = 53 là:",
+            type: "number", a: 59, exp: "53 + 9 − 3 = 59." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 8 + 4 = 21 là:",
+            type: "number", a: 25, exp: "21 + 8 − 4 = 25." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 4 + 6 = 61 là:",
+            type: "number", a: 59, exp: "61 + 4 − 6 = 59." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: 12 − … = 4 là:",
+            type: "number", a: 8, exp: "12 − 4 = 8." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 3 + 9 = 62 là:",
+            type: "number", a: 56, exp: "62 + 3 − 9 = 56." },
+
+          { group: "timso", q: "Số cần điền vào chỗ trống: … − 5 + 6 = 35 là:",
+            type: "number", a: 34, exp: "35 + 5 − 6 = 34." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [8, 4], labels: ["ô A", "ô B"],
+            svg: tlColumn("32", "+", " A", "B0"),
+            exp: "32 + 8 = 40 nên A = 8, B = 4." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [9, 5], labels: ["ô A", "ô B"],
+            svg: tlColumn("49", "+", " A", "B8"),
+            exp: "49 + 9 = 58 nên A = 9, B = 5." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [0, 4], labels: ["ô A", "ô B"],
+            svg: tlColumn("6A", "−", "B7", "13"),
+            exp: "60 − 47 = 13 nên A = 0, B = 4." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [3, 0], labels: ["ô A", "ô B"],
+            svg: tlColumn("A7", "+", "23", "6B"),
+            exp: "37 + 23 = 60 nên A = 3, B = 0." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [6, 2], labels: ["ô A", "ô B"],
+            svg: tlColumn("A8", "+", "14", "8B"),
+            exp: "68 + 14 = 82 nên A = 6, B = 2." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [5, 4], labels: ["ô A", "ô B"],
+            svg: tlColumn("A5", "+", "29", "8B"),
+            exp: "55 + 29 = 84 nên A = 5, B = 4." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [9, 3], labels: ["ô A", "ô B"],
+            svg: tlColumn("28", "+", " A", "B7"),
+            exp: "28 + 9 = 37 nên A = 9, B = 3." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [3, 1], labels: ["ô A", "ô B"],
+            svg: tlColumn("5A", "−", "B5", "38"),
+            exp: "53 − 15 = 38 nên A = 3, B = 1." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [4, 2], labels: ["ô A", "ô B"],
+            svg: tlColumn("A5", "+", "37", "8B"),
+            exp: "45 + 37 = 82 nên A = 4, B = 2." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [6, 7], labels: ["ô A", "ô B"],
+            svg: tlColumn("A9", "+", "28", "9B"),
+            exp: "69 + 28 = 97 nên A = 6, B = 7." },
+
+          { group: "chuso", q: "Điền chữ số thích hợp vào ô A và ô B:",
+            type: "multi", answers: [9, 8], labels: ["ô A", "ô B"],
+            svg: tlColumn("78", "+", " A", "B7"),
+            exp: "78 + 9 = 87 nên A = 9, B = 8." },
+
+          { group: "baitoan", q: "Nhà Lan nuôi bò sữa. Ngày thứ nhất vắt được 61 lít sữa, ngày thứ hai vắt được nhiều hơn ngày thứ nhất 26 lít. Hỏi ngày thứ hai vắt được bao nhiêu lít sữa?",
+            type: "number", a: 87, exp: "61 + 26 = 87 lít sữa." },
+
+          { group: "baitoan", q: "Nhà Lan nuôi bò sữa. Ngày thứ nhất vắt được 64 lít sữa, ngày thứ hai vắt được nhiều hơn ngày thứ nhất 23 lít. Hỏi ngày thứ hai vắt được bao nhiêu lít sữa?",
+            type: "number", a: 87, exp: "64 + 23 = 87 lít sữa." },
+
+          { group: "baitoan", q: "Nhi bật xa được 82cm. Khôi bật xa hơn Nhi 6cm. Hỏi Khôi bật xa được bao nhiêu cm?",
+            type: "number", a: 88, exp: "82 + 6 = 88 cm." },
+
+          { group: "baitoan", q: "Nhi bật xa được 83cm. Khôi bật xa hơn Nhi 8cm. Hỏi Khôi bật xa được bao nhiêu cm?",
+            type: "number", a: 91, exp: "83 + 8 = 91 cm." },
+
+          { group: "baitoan", q: "Bao thứ nhất đựng 55kg ngô, bao thứ hai đựng nhiều hơn bao thứ nhất 14kg. Hỏi bao thứ hai đựng bao nhiêu kg ngô?",
+            type: "number", a: 69, exp: "55 + 14 = 69 kg." },
+
+          { group: "baitoan", q: "Bao thứ nhất đựng 30kg ngô, bao thứ hai đựng nhiều hơn bao thứ nhất 6kg. Hỏi bao thứ hai đựng bao nhiêu kg ngô?",
+            type: "number", a: 36, exp: "30 + 6 = 36 kg." },
+
+          { group: "baitoan", q: "Năm nay mẹ Mai 33 tuổi. Mẹ kém bố 2 tuổi. Hỏi năm nay bố Mai bao nhiêu tuổi?",
+            type: "number", a: 35, exp: "33 + 2 = 35 tuổi." },
+
+          { group: "baitoan", q: "Năm nay mẹ Mai 34 tuổi. Mẹ kém bố 3 tuổi. Hỏi năm nay bố Mai bao nhiêu tuổi?",
+            type: "number", a: 37, exp: "34 + 3 = 37 tuổi." },
+
+          { group: "baitoan", q: "Đàn gà thứ nhất có 49 con, đàn gà thứ hai có ít hơn đàn gà thứ nhất 14 con. Hỏi đàn gà thứ hai có bao nhiêu con gà?",
+            type: "number", a: 35, exp: "49 − 14 = 35 con gà." },
+
+          { group: "baitoan", q: "Đàn gà thứ nhất có 80 con, đàn gà thứ hai có ít hơn đàn gà thứ nhất 19 con. Hỏi đàn gà thứ hai có bao nhiêu con gà?",
+            type: "number", a: 61, exp: "80 − 19 = 61 con gà." },
+
+          { group: "baitoan", q: "Nam có 26 viên bi. Rô-bốt có 43 viên bi. Hỏi Nam và Rô-bốt có tất cả bao nhiêu viên bi?",
+            type: "number", a: 69, exp: "26 + 43 = 69 viên bi." },
+
+          { group: "baitoan", q: "Nam có 36 viên bi. Rô-bốt có 33 viên bi. Hỏi Nam và Rô-bốt có tất cả bao nhiêu viên bi?",
+            type: "number", a: 69, exp: "36 + 33 = 69 viên bi." },
+
+          { group: "baitoan", q: "Lớp 2A có 35 học sinh, lớp 2B có nhiều hơn lớp 2A là 9 học sinh. Hỏi lớp 2B có bao nhiêu học sinh?",
+            type: "number", a: 44, exp: "35 + 9 = 44 học sinh." },
+
+          { group: "baitoan", q: "Lớp 2A có 35 học sinh, lớp 2B có nhiều hơn lớp 2A là 3 học sinh. Hỏi lớp 2B có bao nhiêu học sinh?",
+            type: "number", a: 38, exp: "35 + 3 = 38 học sinh." },
+
+          { group: "baitoan", q: "Một cửa hàng buổi sáng bán được 49kg gạo, buổi chiều bán nhiều hơn buổi sáng 28kg. Hỏi buổi chiều cửa hàng bán được bao nhiêu kg gạo?",
+            type: "number", a: 77, exp: "49 + 28 = 77 kg gạo." },
+
+          { group: "baitoan", q: "Một cửa hàng buổi sáng bán được 52kg gạo, buổi chiều bán nhiều hơn buổi sáng 21kg. Hỏi buổi chiều cửa hàng bán được bao nhiêu kg gạo?",
+            type: "number", a: 73, exp: "52 + 21 = 73 kg gạo." },
+
+          { group: "baitoan", q: "Lan có 25 quyển vở. Mẹ cho Lan thêm 10 quyển vở. Hỏi Lan có tất cả bao nhiêu quyển vở?",
+            type: "number", a: 35, exp: "25 + 10 = 35 quyển vở." },
+
+          { group: "baitoan", q: "Lan có 27 quyển vở. Mẹ cho Lan thêm 18 quyển vở. Hỏi Lan có tất cả bao nhiêu quyển vở?",
+            type: "number", a: 45, exp: "27 + 18 = 45 quyển vở." },
+
+          { group: "baitoan", q: "Một thanh gỗ dài 92cm, người ta đã cắt đi 11cm. Hỏi thanh gỗ đó còn lại bao nhiêu cm?",
+            type: "number", a: 81, exp: "92 − 11 = 81 cm." },
+
+          { group: "baitoan", q: "Một thanh gỗ dài 44cm, người ta đã cắt đi 28cm. Hỏi thanh gỗ đó còn lại bao nhiêu cm?",
+            type: "number", a: 16, exp: "44 − 28 = 16 cm." },
+
+          { group: "baitoan", q: "Xuân nặng 30kg. Thu nhẹ hơn Xuân 4kg. Hỏi Thu nặng bao nhiêu kg?",
+            type: "number", a: 26, exp: "30 − 4 = 26 kg." },
+
+          { group: "baitoan", q: "Xuân nặng 29kg. Thu nhẹ hơn Xuân 3kg. Hỏi Thu nặng bao nhiêu kg?",
+            type: "number", a: 26, exp: "29 − 3 = 26 kg." },
+
+          { group: "btnguoc", q: "Lan cho Thu 25 viên phấn thì Lan còn lại 20 viên phấn. Hỏi lúc đầu Lan có bao nhiêu viên phấn?",
+            type: "number", a: 45, exp: "25 + 20 = 45 viên phấn." },
+
+          { group: "btnguoc", q: "Lan cho Thu 17 viên phấn thì Lan còn lại 21 viên phấn. Hỏi lúc đầu Lan có bao nhiêu viên phấn?",
+            type: "number", a: 38, exp: "17 + 21 = 38 viên phấn." },
+
+          { group: "btnguoc", q: "Vườn nhà Lan có 38 quả bí xanh và bí đỏ, trong đó có 14 quả bí xanh. Hỏi vườn nhà Lan có bao nhiêu quả bí đỏ?",
+            type: "number", a: 24, exp: "38 − 14 = 24 quả bí đỏ." },
+
+          { group: "btnguoc", q: "Vườn nhà Lan có 25 quả bí xanh và bí đỏ, trong đó có 10 quả bí xanh. Hỏi vườn nhà Lan có bao nhiêu quả bí đỏ?",
+            type: "number", a: 15, exp: "25 − 10 = 15 quả bí đỏ." },
+
+          { group: "btnguoc", q: "Hoa có 59 quả bóng xanh và đỏ, trong đó có 20 quả bóng xanh. Hỏi Hoa có bao nhiêu quả bóng đỏ?",
+            type: "number", a: 39, exp: "59 − 20 = 39 quả bóng đỏ." },
+
+          { group: "btnguoc", q: "Hoa có 52 quả bóng xanh và đỏ, trong đó có 28 quả bóng xanh. Hỏi Hoa có bao nhiêu quả bóng đỏ?",
+            type: "number", a: 24, exp: "52 − 28 = 24 quả bóng đỏ." },
+
+          { group: "btnguoc", q: "Anh cân nặng 40kg. Anh nặng hơn em 4kg. Hỏi em cân nặng bao nhiêu kg?",
+            type: "number", a: 36, exp: "40 − 4 = 36 kg." },
+
+          { group: "btnguoc", q: "Anh cân nặng 34kg. Anh nặng hơn em 5kg. Hỏi em cân nặng bao nhiêu kg?",
+            type: "number", a: 29, exp: "34 − 5 = 29 kg." },
+
+          { group: "btnguoc", q: "Một cửa hàng bán được 34l dầu ăn. Số dầu ăn nhiều hơn số nước mắm 8l. Hỏi cửa hàng bán được bao nhiêu lít nước mắm?",
+            type: "number", a: 26, exp: "34 − 8 = 26 lít." },
+
+          { group: "btnguoc", q: "Một cửa hàng bán được 35l dầu ăn. Số dầu ăn nhiều hơn số nước mắm 17l. Hỏi cửa hàng bán được bao nhiêu lít nước mắm?",
+            type: "number", a: 18, exp: "35 − 17 = 18 lít." },
+
+          { group: "btnguoc", q: "Lan cân nặng 22kg. Nếu Lan nặng thêm 8kg nữa thì bằng cân nặng của Thu. Hỏi Thu cân nặng bao nhiêu kg?",
+            type: "number", a: 30, exp: "22 + 8 = 30 kg." },
+
+          { group: "btnguoc", q: "Lan cân nặng 28kg. Nếu Lan nặng thêm 6kg nữa thì bằng cân nặng của Thu. Hỏi Thu cân nặng bao nhiêu kg?",
+            type: "number", a: 34, exp: "28 + 6 = 34 kg." },
+
+          { group: "btnguoc", q: "Số hạng thứ nhất là 28, tổng là 54. Số hạng thứ hai là:",
+            type: "number", a: 26, exp: "54 − 28 = 26." },
+
+          { group: "btnguoc", q: "Số hạng thứ nhất là 14, tổng là 50. Số hạng thứ hai là:",
+            type: "number", a: 36, exp: "50 − 14 = 36." },
+
+          { group: "btnguoc", q: "Số hạng thứ nhất là 58, tổng là 91. Số hạng thứ hai là:",
+            type: "number", a: 33, exp: "91 − 58 = 33." },
+
+          { group: "btnguoc", q: "Tổng của hai số là 66. Nếu thêm vào một số hạng 4 đơn vị và giữ nguyên số hạng kia thì tổng mới là:",
+            type: "number", a: 70, exp: "Tổng cũng tăng 4: 66 + 4 = 70." },
+
+          { group: "btnguoc", q: "Tổng của hai số là 67. Nếu bớt ở một số hạng 6 đơn vị và giữ nguyên số hạng kia thì tổng mới là:",
+            type: "number", a: 61, exp: "Tổng cũng giảm 6: 67 − 6 = 61." },
+
+          { group: "btnguoc", q: "Tổng của hai số là 56. Nếu thêm vào một số hạng 8 đơn vị và giữ nguyên số hạng kia thì tổng mới là:",
+            type: "number", a: 64, exp: "Tổng cũng tăng 8: 56 + 8 = 64." },
+
+          { group: "btnguoc", q: "Sau khi thêm vào số lớn 12 đơn vị và bớt ở số bé 3 đơn vị thì tổng hai số bằng 85. Tổng hai số ban đầu là:",
+            type: "number", a: 76, exp: "85 − 12 + 3 = 76." },
+
+          { group: "btnguoc", q: "Sau khi thêm vào số lớn 22 đơn vị và bớt ở số bé 8 đơn vị thì tổng hai số bằng 67. Tổng hai số ban đầu là:",
+            type: "number", a: 53, exp: "67 − 22 + 8 = 53." },
+
+          { group: "btnguoc", q: "Hiệu của 72 và số lớn nhất có một chữ số là:",
+            type: "number", a: 63, exp: "Số lớn nhất có một chữ số là 9; 72 − 9 = 63." },
+
+          { group: "btnguoc", q: "Hiệu của 45 và số lớn nhất có một chữ số là:",
+            type: "number", a: 36, exp: "Số lớn nhất có một chữ số là 9; 45 − 9 = 36." },
+
+          { group: "btnguoc", q: "Số hạng thứ nhất là 28, số hạng thứ hai là số lớn nhất có một chữ số. Tổng là:",
+            type: "number", a: 37, exp: "28 + 9 = 37." },
+
+          { group: "btnguoc", q: "Số hạng thứ nhất là 49, số hạng thứ hai là số lớn nhất có một chữ số. Tổng là:",
+            type: "number", a: 58, exp: "49 + 9 = 58." },
+
+          { group: "donvi", q: "Tính: 8dm + 6cm = … cm",
+            type: "number", a: 86, exp: "8 dm = 80 cm; 80 + 6 = 86 cm." },
+
+          { group: "donvi", q: "Tính: 29cm + 35cm = … cm",
+            type: "number", a: 64, exp: "29 + 35 = 64 cm." },
+
+          { group: "donvi", q: "Tính: 5dm + 4cm = … cm",
+            type: "number", a: 54, exp: "5 dm = 50 cm; 50 + 4 = 54 cm." },
+
+          { group: "donvi", q: "Tính: 8dm + 3cm = … cm",
+            type: "number", a: 83, exp: "8 dm = 80 cm; 80 + 3 = 83 cm." },
+
+          { group: "donvi", q: "Tính: 16cm + 8cm = … cm",
+            type: "number", a: 24, exp: "16 + 8 = 24 cm." },
+
+          { group: "donvi", q: "Tính: 6dm + 5cm = … cm",
+            type: "number", a: 65, exp: "6 dm = 60 cm; 60 + 5 = 65 cm." },
+
+          { group: "donvi", q: "Tính: 25cm + 5cm = … cm",
+            type: "number", a: 30, exp: "25 + 5 = 30 cm." },
+
+          { group: "donvi", q: "Tính: 53cm + 17cm = … cm",
+            type: "number", a: 70, exp: "53 + 17 = 70 cm." },
+
+          { group: "donvi", q: "Tính: 6dm + 6cm = … cm",
+            type: "number", a: 66, exp: "6 dm = 60 cm; 60 + 6 = 66 cm." },
+
+          { group: "donvi", q: "Tính: 4dm − 5cm = … cm",
+            type: "number", a: 35, exp: "4 dm = 40 cm; 40 − 5 = 35 cm." },
+
+          { group: "donvi", q: "Tính: 26cm + 9cm = … cm",
+            type: "number", a: 35, exp: "26 + 9 = 35 cm." },
+
+          { group: "donvi", q: "Tính: 7dm + 2cm = … cm",
+            type: "number", a: 72, exp: "7 dm = 70 cm; 70 + 2 = 72 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc gồm 3 đoạn 3cm, 8cm, 6cm (đơn vị: cm).",
+            type: "number", a: 17,
+            svg: svgZigzag("3cm", "8cm", "6cm"),
+            exp: "3 + 8 + 6 = 17 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc gồm 3 đoạn 6cm, 7cm, 7cm (đơn vị: cm).",
+            type: "number", a: 20,
+            svg: svgZigzag("6cm", "7cm", "7cm"),
+            exp: "6 + 7 + 7 = 20 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc gồm 3 đoạn 6cm, 3cm, 7cm (đơn vị: cm).",
+            type: "number", a: 16,
+            svg: svgZigzag("6cm", "3cm", "7cm"),
+            exp: "6 + 3 + 7 = 16 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc gồm 3 đoạn 9cm, 2cm, 5cm (đơn vị: cm).",
+            type: "number", a: 16,
+            svg: svgZigzag("9cm", "2cm", "5cm"),
+            exp: "9 + 2 + 5 = 16 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc ABCDE (đơn vị: cm).",
+            type: "number", a: 19,
+            svg: tlZigzag4("6cm", "2cm", "5cm", "6cm"),
+            exp: "6 + 2 + 5 + 6 = 19 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc ABCDE (đơn vị: cm).",
+            type: "number", a: 17,
+            svg: tlZigzag4("5cm", "6cm", "3cm", "3cm"),
+            exp: "5 + 6 + 3 + 3 = 17 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc ABCDE (đơn vị: cm).",
+            type: "number", a: 16,
+            svg: tlZigzag4("2cm", "9cm", "2cm", "3cm"),
+            exp: "2 + 9 + 2 + 3 = 16 cm." },
+
+          { group: "hinh", q: "Tính độ dài đường gấp khúc ABCDE (đơn vị: cm).",
+            type: "number", a: 25,
+            svg: tlZigzag4("6cm", "9cm", "6cm", "4cm"),
+            exp: "6 + 9 + 6 + 4 = 25 cm." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [39, 12], labels: ["hình tam giác", "hình tròn"],
+            svg: svgFlow(59, [{ op: "− 20", shape: "triangle" }, { op: "− 27", shape: "circle" }]),
+            exp: "59 − 20 = 39; 39 − 27 = 12." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [90, 75], labels: ["hình tam giác", "hình tròn"],
+            svg: svgFlow(64, [{ op: "+ 26", shape: "triangle" }, { op: "− 15", shape: "circle" }]),
+            exp: "64 + 26 = 90; 90 − 15 = 75." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [15, 23], labels: ["hình vuông", "hình tròn"],
+            svg: svgFlow(40, [{ op: "− 25", shape: "rect" }, { op: "+ 8", shape: "circle" }]),
+            exp: "40 − 25 = 15; 15 + 8 = 23." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [63, 34], labels: ["hình vuông", "hình tròn"],
+            svg: svgFlow(51, [{ op: "+ 12", shape: "rect" }, { op: "− 29", shape: "circle" }]),
+            exp: "51 + 12 = 63; 63 − 29 = 34." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [37, 57], labels: ["hình vuông", "hình tròn"],
+            svg: svgFlow(57, [{ op: "− 20", shape: "rect" }, { op: "+ 20", shape: "circle" }]),
+            exp: "57 − 20 = 37; 37 + 20 = 57." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [78, 69], labels: ["hình tam giác", "hình tròn"],
+            svg: svgFlow(63, [{ op: "+ 15", shape: "triangle" }, { op: "− 9", shape: "circle" }]),
+            exp: "63 + 15 = 78; 78 − 9 = 69." },
+
+          { group: "sonho", q: "Điền các số thích hợp vào các hình:",
+            type: "multi", answers: [20, 61], labels: ["hình vuông", "hình tròn"],
+            svg: svgFlow(27, [{ op: "− 7", shape: "rect" }, { op: "+ 41", shape: "circle" }]),
+            exp: "27 − 7 = 20; 20 + 41 = 61." },
+
+          { group: "sonho", q: "Mỗi ô tròn bằng tổng hai ô ngay dưới nó. Điền số thích hợp vào các ô:",
+            type: "multi", answers: [13, 22, 26, 48], labels: ["ô A", "ô B", "ô C", "ô D"],
+            svg: tlPyramid([["D"], ["B", "C"], [9, 13, "A"], [6, 3, 10, 3]]),
+            exp: "A = 10 + 3 = 13; B = 9 + 13 = 22; C = 13 + 13 = 26; D = 22 + 26 = 48." },
+
+          { group: "sonho", q: "Mỗi ô tròn bằng tổng hai ô ngay dưới nó. Điền số thích hợp vào các ô:",
+            type: "multi", answers: [14, 19, 26, 45], labels: ["ô A", "ô B", "ô C", "ô D"],
+            svg: tlPyramid([["D"], ["B", "C"], [7, 12, "A"], [3, 4, 8, 6]]),
+            exp: "A = 8 + 6 = 14; B = 7 + 12 = 19; C = 12 + 14 = 26; D = 19 + 26 = 45." },
+
+          { group: "sonho", q: "Mỗi ô tròn bằng tổng hai ô ngay dưới nó. Điền số thích hợp vào các ô:",
+            type: "multi", answers: [7, 38, 23, 61], labels: ["ô A", "ô B", "ô C", "ô D"],
+            svg: tlPyramid([["D"], ["B", "C"], [22, 16, "A"], [10, 12, 4, 3]]),
+            exp: "A = 4 + 3 = 7; B = 22 + 16 = 38; C = 16 + 7 = 23; D = 38 + 23 = 61." },
+
+          { group: "sonho", q: "Mỗi ô tròn bằng tổng hai ô ngay dưới nó. Điền số thích hợp vào các ô:",
+            type: "multi", answers: [15, 29, 30, 59], labels: ["ô A", "ô B", "ô C", "ô D"],
+            svg: tlPyramid([["D"], ["B", "C"], [14, 15, "A"], [4, 10, 5, 10]]),
+            exp: "A = 5 + 10 = 15; B = 14 + 15 = 29; C = 15 + 15 = 30; D = 29 + 30 = 59." },
+
+          { group: "sonho", q: "Mỗi ô tròn bằng tổng hai ô ngay dưới nó. Điền số thích hợp vào các ô:",
+            type: "multi", answers: [10, 29, 25, 54], labels: ["ô A", "ô B", "ô C", "ô D"],
+            svg: tlPyramid([["D"], ["B", "C"], [14, 15, "A"], [4, 10, 5, 5]]),
+            exp: "A = 5 + 5 = 10; B = 14 + 15 = 29; C = 15 + 10 = 25; D = 29 + 25 = 54." },
+
+          { group: "sonho", q: "Tính 14 + 46; 82 − 20; 75 − 17; 23 + 6 rồi xếp các kết quả từ lớn đến bé:",
+            type: "multi", answers: [62, 60, 58, 29], labels: ["số thứ nhất", "số thứ hai", "số thứ ba", "số thứ tư"],
+            exp: "14 + 46 = 60; 82 − 20 = 62; 75 − 17 = 58; 23 + 6 = 29 → 62, 60, 58, 29." },
+
+          { group: "sonho", q: "Tính 29 − 7; 53 − 12; 91 − 15; 86 − 30 rồi xếp các kết quả từ bé đến lớn:",
+            type: "multi", answers: [22, 41, 56, 76], labels: ["số thứ nhất", "số thứ hai", "số thứ ba", "số thứ tư"],
+            exp: "29 − 7 = 22; 53 − 12 = 41; 91 − 15 = 76; 86 − 30 = 56 → 22, 41, 56, 76." },
+
+          { group: "sonho", q: "Tính 22 + 48; 89 − 17; 86 − 49; 96 − 47 rồi xếp các kết quả từ lớn đến bé:",
+            type: "multi", answers: [72, 70, 49, 37], labels: ["số thứ nhất", "số thứ hai", "số thứ ba", "số thứ tư"],
+            exp: "22 + 48 = 70; 89 − 17 = 72; 86 − 49 = 37; 96 − 47 = 49 → 72, 70, 49, 37." },
+
+          { group: "sonho", q: "Tính 95 − 11; 13 + 55; 6 + 28; 64 + 16 rồi xếp các kết quả từ lớn đến bé:",
+            type: "multi", answers: [84, 80, 68, 34], labels: ["số thứ nhất", "số thứ hai", "số thứ ba", "số thứ tư"],
+            exp: "95 − 11 = 84; 13 + 55 = 68; 6 + 28 = 34; 64 + 16 = 80 → 84, 80, 68, 34." }
         ]
       }
     ]

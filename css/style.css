@@ -576,6 +576,49 @@ body{
   flex-wrap:wrap;
 }
 
+/* ================= CHỌN TÊN & LỊCH SỬ THI ================= */
+[hidden]{display:none !important}
+.field-select{
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+}
+.btn-history{margin-top:12px}
+.save-note{
+  margin:18px 0 0;
+  padding:11px 16px;
+  border-radius:11px;
+  background:#fef3c7;
+  color:#92400e;
+  font-size:.9rem;
+}
+.history-paper{max-width:760px}
+.user-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 18px}
+.user-tab{
+  font:inherit;
+  font-weight:700;
+  color:var(--ink);
+  cursor:pointer;
+  padding:13px 14px;
+  border-radius:12px;
+  border:2px solid var(--line);
+  background:#fbfdff;
+}
+.user-tab.is-selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
+.hist-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hist-list{margin-top:14px}
+.hist-row{display:flex;align-items:center;gap:16px;padding:14px 4px;border-bottom:1px dashed var(--line)}
+.hist-score{font-size:1.6rem;font-weight:800;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.hist-info{flex:1;min-width:0;display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}
+.hist-info b{font-size:.98rem;color:var(--ink)}
+.hist-open{padding:10px 16px;white-space:nowrap}
+.hist-gone{font-size:.82rem;color:var(--muted)}
+.hist-empty{text-align:center;color:var(--muted);padding:26px 10px}
+
 /* ---------- Responsive ---------- */
 @media (max-width:700px){
   .paper{padding:24px 18px 28px;border-radius:14px}
@@ -591,6 +634,9 @@ body{
   .sc-num{font-size:2.2rem}
   .score-circle{width:150px;height:150px}
   .sc-text{padding-top:50px}
+  .hist-stats{grid-template-columns:1fr}
+  .hist-row{gap:10px}
+  .hist-score{font-size:1.35rem;min-width:50px}
   .bank-grid{grid-template-columns:1fr}
   .subject-grid{grid-template-columns:1fr}
 }

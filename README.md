@@ -11,7 +11,7 @@ năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**, và *
 ## Cách dùng
 
 1. Mở file `index.html` bằng trình duyệt (Chrome / Edge / Firefox).
-2. Nhập **Họ và tên thí sinh**.
+2. Chọn tên trong danh sách: **Sóc (Quỳnh Diệp)** hoặc **Thỏ (Ngọc Diệp)**.
 3. Chọn **bộ đề**: **Ôn tập trên lớp** hoặc **Mở rộng**.
 4. Chọn môn muốn thi: **Môn Toán** hoặc **Tiếng Việt**.
 5. Bấm **Bắt đầu thi thử**.
@@ -24,7 +24,17 @@ năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**, và *
 Nút bổ sung ở màn kết quả:
 - **Làm bài mới**: ra một đề khác (xáo trộn câu hỏi và đáp án).
 - **Đổi môn**: quay lại chọn bộ đề và môn.
+- **Lịch sử thi**: xem các bài đã làm.
 - **In kết quả**: in ra giấy.
+
+## Lịch sử thi
+
+- Mỗi bài chấm xong được tự lưu theo từng bạn: ngày giờ, môn, bộ đề, đề số, điểm, số câu đúng,
+  thời gian và toàn bộ đáp án đã chọn. Bấm **Xem lại** để mở lại đúng như màn kết quả.
+- Lịch sử lưu trong **trình duyệt của máy đang dùng** (localStorage): máy khác hoặc trình duyệt khác
+  có lịch sử riêng, và xoá dữ liệu trình duyệt thì mất lịch sử.
+- Khi hết chỗ lưu, bài cũ nhất chỉ còn giữ điểm, không còn chi tiết.
+- Danh sách tên nằm ở biến `USERS` đầu file `js/app.js`.
 
 > Tên bộ đề đang chọn được hiển thị dưới dạng nhãn màu tím cạnh môn thi
 > (ví dụ: `Toán` `Ôn tập trên lớp`) ở thanh làm bài, và ở màn kết quả.
@@ -129,9 +139,10 @@ Dựng từ 44 trang đề ôn tập viết tay (thư mục `trenlop`).
 - Mỗi lần làm bài, câu hỏi và các đáp án A–B–C–D đều được **xoáo trộn ngẫu nhiên**
   nên các bạn làm cùng lúc vẫn có đề khác nhau.
 - Ngân hàng câu hỏi nằm trong `js/questions.js` (bộ **Mở rộng**) và
-  `js/questions-trenlop.js` (bộ **Ôn tập trên lớp**). Tổng cộng **479 câu**:
+  `js/questions-trenlop.js` (bộ **Ôn tập trên lớp**). Tổng cộng **828 câu**:
   - Mở rộng: 186 câu (Toán 153, Tiếng Việt 33)
-  - Ôn tập trên lớp: 293 câu (Toán 201, Tiếng Việt 92)
+  - Ôn tập trên lớp: 642 câu (Toán 550, trong đó 349 câu thay số cùng dạng đề; Tiếng Việt 92)
+- Mỗi khi sửa file trong `js/` hoặc `css/`, đổi số sau `?v=` trong `index.html` để máy tải bản mới.
 - **Quy ước:** mọi phép cộng/trừ đều có kết quả **dưới 100**; đơn vị đo chiều dài chỉ dùng **cm và dm**.
 - Bộ Mở rộng: cả hai phần Toán dùng cơ chế **lấy mẫu theo nhóm** (`pickGroups`): mỗi đề luôn có đủ
   **22 dạng bài Toán** và **6 dạng bài Tiếng Việt**, không bao giờ thiếu dạng.
