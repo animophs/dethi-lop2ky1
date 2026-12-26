@@ -34,6 +34,7 @@ Nút bổ sung ở màn kết quả:
 - Lịch sử lưu trong **trình duyệt của máy đang dùng** (localStorage): máy khác hoặc trình duyệt khác
   có lịch sử riêng, và xoá dữ liệu trình duyệt thì mất lịch sử.
 - Khi hết chỗ lưu, bài cũ nhất chỉ còn giữ điểm, không còn chi tiết.
+- Nút **Xóa lịch sử** xoá hết bài của bạn đang xem (hiện popup xác nhận trước), không ảnh hưởng bạn còn lại.
 - Danh sách tên nằm ở biến `USERS` đầu file `js/app.js`.
 
 > Tên bộ đề đang chọn được hiển thị dưới dạng nhãn màu tím cạnh môn thi

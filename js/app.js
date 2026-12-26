@@ -603,9 +603,32 @@
     } else {
       rows = '<p class="hist-empty">Bạn này chưa có bài thi nào. Làm xong một bài, kết quả sẽ hiện ở đây.</p>';
     }
+    $("#btnHistClear").hidden = !list.length;
     $("#histStats").innerHTML = stats;
     $("#histList").innerHTML = rows;
     showScreen("screenHistory");
+  }
+
+  // Xoá toàn bộ lịch sử của bạn đang xem (không ảnh hưởng bạn còn lại)
+  function askClearHistory() {
+    var user = getUser(state.histUser);
+    var count = readList(user.id).length;
+    if (!count) return;
+    var text = "Toàn bộ " + count + " bài thi của " + user.label + " sẽ bị xóa.\nĐiểm và bài làm mất hẳn, không lấy lại được.";
+    var popup = $("#clearPopup");
+    if (popup.showModal) {
+      $("#clearText").textContent = text;
+      popup.showModal();
+    } else if (window.confirm(text)) {   // trình duyệt quá cũ
+      clearHistory();
+    }
+  }
+
+  function clearHistory() {
+    var userId = state.histUser;
+    readList(userId).forEach(function (r) { store.remove("exam." + r.id); });
+    store.remove("list." + userId);
+    openHistory(userId);
   }
 
   function openRecord(examId) {
@@ -643,6 +666,12 @@
     $("#btnHistory").addEventListener("click", function () { openHistory(sel.value); });
     $("#btnResHistory").addEventListener("click", function () { openHistory(state.histUser); });
     $("#btnHistHome").addEventListener("click", function () { showScreen("screenStart"); });
+    $("#btnHistClear").addEventListener("click", askClearHistory);
+    $("#btnClearCancel").addEventListener("click", function () { $("#clearPopup").close(); });
+    $("#btnClearOk").addEventListener("click", function () {
+      $("#clearPopup").close();
+      clearHistory();
+    });
     $("#userTabs").addEventListener("click", function (e) {
       var tab = e.target.closest(".user-tab");
       if (tab) openHistory(tab.getAttribute("data-user"));

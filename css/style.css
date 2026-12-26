@@ -228,6 +228,8 @@ body{
 .btn-ghost:hover{background:#e0ecff}
 .btn-outline{background:#fff;color:var(--ink-soft);border:2px solid var(--line)}
 .btn-outline:hover{border-color:#cbd5e1;background:#f8fafc}
+.btn-danger{background:#fff;color:var(--bad);border:2px solid #fecaca}
+.btn-danger:hover{background:var(--bad-soft);border-color:var(--bad)}
 .btn-lg{padding:16px 30px;font-size:1.05rem;border-radius:14px}
 .btn-block{width:100%;margin-top:22px}
 
@@ -618,6 +620,22 @@ body{
 .hist-open{padding:10px 16px;white-space:nowrap}
 .hist-gone{font-size:.82rem;color:var(--muted)}
 .hist-empty{text-align:center;color:var(--muted);padding:26px 10px}
+
+/* Popup xác nhận */
+.popup{
+  border:none;
+  border-radius:var(--radius);
+  box-shadow:0 24px 60px rgba(15,23,42,.3);
+  width:min(420px,calc(100vw - 32px));
+  padding:26px;
+  color:var(--ink);
+}
+.popup::backdrop{background:rgba(15,23,42,.5)}
+.popup-title{margin:0 0 10px;font-size:1.2rem;font-weight:800}
+.popup-text{margin:0;color:var(--ink-soft);white-space:pre-line}
+.popup-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.btn-danger-solid{background:var(--bad);color:#fff}
+.btn-danger-solid:hover{background:#b91c1c}
 
 /* ---------- Responsive ---------- */
 @media (max-width:700px){
