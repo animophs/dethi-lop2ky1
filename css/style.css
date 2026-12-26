@@ -166,6 +166,46 @@ body{
 .subject-name{font-weight:700;font-size:1rem;color:var(--ink)}
 .subject-desc{font-size:.8rem;color:var(--muted)}
 
+/* Bộ đề */
+.bank-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:8px;
+}
+.bank-card{
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  padding:14px 16px;
+  border-radius:14px;
+  border:2px solid var(--line);
+  background:#fbfdff;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  transition:all .16s ease;
+}
+.bank-card:hover{border-color:#d6c9f7;background:#faf7ff;transform:translateY(-1px)}
+.bank-card.is-selected{
+  border-color:#7c3aed;
+  background:#f5f3ff;
+  box-shadow:0 0 0 4px rgba(124,58,237,.10);
+}
+.bank-icon{font-size:1.4rem;line-height:1}
+.bank-name{font-weight:700;font-size:.95rem;color:var(--ink)}
+.bank-desc{font-size:.78rem;color:var(--muted)}
+
+.eb-bank{
+  background:#7c3aed;
+  color:#fff;
+  font-weight:600;
+  font-size:.74rem;
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
 /* ---------- Nút ---------- */
 .btn{
   font:inherit;
@@ -292,7 +332,7 @@ body{
   border-radius:10px;
 }
 .passage-title{text-align:center;font-weight:700;font-style:italic;margin-bottom:8px}
-.passage p{margin:0 0 8px;text-indent:1.4em;text-align:justify}
+.passage p{margin:0 0 8px;text-indent:0;text-align:justify;white-space:pre-line}
 .passage p:last-child{margin-bottom:0}
 .passage .passage-src{text-align:right;font-style:italic;font-size:.84rem;color:var(--muted);text-indent:0}
 
@@ -551,6 +591,8 @@ body{
   .sc-num{font-size:2.2rem}
   .score-circle{width:150px;height:150px}
   .sc-text{padding-top:50px}
+  .bank-grid{grid-template-columns:1fr}
+  .subject-grid{grid-template-columns:1fr}
 }
 
 /* ---------- In ---------- */

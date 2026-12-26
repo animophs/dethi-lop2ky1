@@ -30,9 +30,9 @@ function svgClock(hour, minute) {
     s += '<text x="' + nx.toFixed(1) + '" y="' + (ny + 4.4).toFixed(1) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1f2a44">' + (i === 0 ? 12 : i) + "</text>";
   }
   var ha = ((hour % 12) * 30 + minute * 0.5) * Math.PI / 180;
-  s += '<line x1="70" y1="70" x2="' + (70 + Math.sin(ha) * 30).toFixed(1) + '" y2="' + (70 - Math.cos(ha) * 30).toFixed(1) + '" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>';
+  s += '<line x1="70" y1="70" x2="' + (70 + Math.sin(ha) * 25).toFixed(1) + '" y2="' + (70 - Math.cos(ha) * 25).toFixed(1) + '" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>';
   var ma = (minute * 6) * Math.PI / 180;
-  s += '<line x1="70" y1="70" x2="' + (70 + Math.sin(ma) * 44).toFixed(1) + '" y2="' + (70 - Math.cos(ma) * 44).toFixed(1) + '" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>';
+  s += '<line x1="70" y1="70" x2="' + (70 + Math.sin(ma) * 36).toFixed(1) + '" y2="' + (70 - Math.cos(ma) * 36).toFixed(1) + '" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>';
   s += '<circle cx="70" cy="70" r="4.2" fill="#0f172a"/>';
   s += "</svg>";
   return s;

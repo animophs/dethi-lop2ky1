@@ -45,6 +45,7 @@
   var state = {
     name: "",
     subject: "toan",
+    bank: "trenlop",
     exam: null,        // { subjectKey, deSo, timeLimit, parts:[{...questions:[]}] }
     answers: {},       // qid -> answer (index cho mcq, string cho number/text)
     startedAt: 0,
@@ -107,8 +108,11 @@
         if (!declared) chosen = chosen.concat(shuffle(groups[gid].slice()));
       });
     } else {
+      // Lấy ngẫu nhiên một số bài đọc (nếu phần đề có khai báo pickPassages)
+      if (part.pickPassages) order = shuffle(order.slice()).slice(0, part.pickPassages);
       order.forEach(function (gid) {
         var list = shuffle(groups[gid].slice());
+        if (part.perPassage) list = list.slice(0, part.perPassage);
         // Chỉ lấy mẫu khi phần đề có MỘT nhóm duy nhất (không có đoạn văn)
         if (part.pick && order.length === 1) list = list.slice(0, part.pick);
         chosen = chosen.concat(list);
@@ -122,8 +126,14 @@
     });
   }
 
-  function buildExam(subjectKey) {
-    var cfg = EXAMS[subjectKey];
+  var EXAM_BANK_LABELS = { morong: "Mở rộng", trenlop: "Ôn tập trên lớp" };
+
+  function getBank(bankKey) {
+    return bankKey === "trenlop" ? EXAMS_TRENLOP : EXAMS;
+  }
+
+  function buildExam(bankKey, subjectKey) {
+    var cfg = getBank(bankKey)[subjectKey];
     var counter = 0;
     var parts = cfg.parts.map(function (part) {
       return {
@@ -143,6 +153,8 @@
 
     return {
       subjectKey: subjectKey,
+      bankKey: bankKey,
+      bankLabel: EXAM_BANK_LABELS[bankKey] || "",
       name: cfg.name,
       short: cfg.short,
       deSo: cfg.deSo,
@@ -354,12 +366,13 @@
     $("#inputName").classList.remove("is-invalid");
 
     state.subject = state.subject || "toan";
-    state.exam = buildExam(state.subject);
+    state.exam = buildExam(state.bank, state.subject);
     state.answers = {};
     state.graded = false;
     state.startedAt = Date.now();
 
     $("#ebSubject").textContent = state.exam.short;
+    $("#ebBank").textContent = state.exam.bankLabel;
     $("#ebName").textContent = "Thí sinh: " + state.name;
     $("#ehName").textContent = state.name;
     $("#ehMon").textContent = state.exam.short;
@@ -398,7 +411,7 @@
 
     // ---- Điền kết quả ----
     $("#resName").textContent = state.name;
-    $("#resSubject").textContent = "Môn: " + exam.name + " – Lớp 2 – Đề số " + exam.deSo;
+    $("#resSubject").textContent = "Môn: " + exam.name + " – Lớp 2 – Đề số " + exam.deSo + " – " + exam.bankLabel;
     $("#resScore").textContent = scoreRounded.toFixed(1).replace(".", ",");
     $("#resCorrect").textContent = correct + "/" + exam.total;
     $("#resTime").textContent = elapsedMin + " phút";
@@ -473,6 +486,15 @@
         $all("#subjectGrid .subject-card").forEach(function (c) { c.classList.remove("is-selected"); });
         card.classList.add("is-selected");
         state.subject = card.getAttribute("data-subject");
+      });
+    });
+
+    // Chọn bộ đề
+    $all("#bankGrid .bank-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        $all("#bankGrid .bank-card").forEach(function (c) { c.classList.remove("is-selected"); });
+        card.classList.add("is-selected");
+        state.bank = card.getAttribute("data-bank");
       });
     });
 

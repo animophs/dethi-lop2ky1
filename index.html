@@ -37,6 +37,20 @@
       <input class="field-input" id="inputName" type="text" placeholder="VD: Nguyễn Văn An" autocomplete="off" />
       <p class="field-error" id="nameError">Bạn chưa nhập t&ecirc;n. H&atilde;y nhập t&ecirc;n trước khi bắt đầu.</p>
 
+      <div class="field-label">Chọn bộ đề</div>
+      <div class="bank-grid" id="bankGrid">
+        <button type="button" class="bank-card is-selected" data-bank="trenlop">
+          <span class="bank-icon">📘</span>
+          <span class="bank-name">&Ocirc;n tập trên lớp</span>
+          <span class="bank-desc">Các dạng bài đã luyện tập trên lớp</span>
+        </button>
+        <button type="button" class="bank-card" data-bank="morong">
+          <span class="bank-icon">🚀</span>
+          <span class="bank-name">Mở rộng</span>
+          <span class="bank-desc">Bài tập mở rộng, thử thách thêm</span>
+        </button>
+      </div>
+
       <div class="field-label">Chọn m&ocirc;n thi</div>
       <div class="subject-grid" id="subjectGrid">
         <button type="button" class="subject-card is-selected" data-subject="toan">
@@ -62,6 +76,7 @@
       <div class="exam-bar-in">
         <div class="eb-left">
           <span class="eb-subject" id="ebSubject">To&aacute;n</span>
+          <span class="eb-bank" id="ebBank">Mở rộng</span>
           <span class="eb-name" id="ebName"></span>
         </div>
         <div class="eb-right">
@@ -144,6 +159,7 @@
   </section>
 
   <script src="js/questions.js"></script>
+  <script src="js/questions-trenlop.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

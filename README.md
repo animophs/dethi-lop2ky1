@@ -1,24 +1,33 @@
 # Trang thi thử – Toán & Tiếng Việt (Lớp 2)
 
 Trang web thi thử được làm theo phong cách các đề thi tham khảo (Trường TH / Tiểu học,
-năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**.
+năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**, và **2 bộ đề** riêng biệt:
+
+| Bộ đề | Nguồn | Đặc điểm |
+|---|---|---|
+| **Ôn tập trên lớp** | Dựng từ các đề ôn tập viết tay trong thư mục `trenlop` | Các dạng bài đã luyện tập trên lớp |
+| **Mở rộng** | Bộ đề gốc (mục `De thi`) | Bài tập mở rộng, thử thách thêm |
 
 ## Cách dùng
 
 1. Mở file `index.html` bằng trình duyệt (Chrome / Edge / Firefox).
 2. Nhập **Họ và tên thí sinh**.
-3. Chọn môn muốn thi: **Môn Toán** hoặc **Tiếng Việt**.
-4. Bấm **Bắt đầu thi thử**.
-5. Làm bài (mỗi môn **24 câu hỏi**, thời gian 45 phút, đồng hồ đếm ngược).
-6. Bấm **Chấm điểm** → hệ thống hiện ngay **điểm thi** (thang 10),
+3. Chọn **bộ đề**: **Ôn tập trên lớp** hoặc **Mở rộng**.
+4. Chọn môn muốn thi: **Môn Toán** hoặc **Tiếng Việt**.
+5. Bấm **Bắt đầu thi thử**.
+6. Làm bài (mỗi môn **24 câu hỏi**, thời gian 45 phút, đồng hồ đếm ngược).
+7. Bấm **Chấm điểm** → hệ thống hiện ngay **điểm thi** (thang 10),
    số câu đúng, thời gian làm và lời nhận xét.
-7. Mục **Xem lại bài làm** cho biết câu nào đúng, câu nào sai,
+8. Mục **Xem lại bài làm** cho biết câu nào đúng, câu nào sai,
    đáp án đúng và gợi ý lời giải.
 
 Nút bổ sung ở màn kết quả:
 - **Làm bài mới**: ra một đề khác (xáo trộn câu hỏi và đáp án).
-- **Đổi môn**: quay lại chọn môn.
+- **Đổi môn**: quay lại chọn bộ đề và môn.
 - **In kết quả**: in ra giấy.
+
+> Tên bộ đề đang chọn được hiển thị dưới dạng nhãn màu tím cạnh môn thi
+> (ví dụ: `Toán` `Ôn tập trên lớp`) ở thanh làm bài, và ở màn kết quả.
 
 ## Cấu trúc đề
 
@@ -72,13 +81,59 @@ Nút bổ sung ở màn kết quả:
 | Xác định câu | 2 | Câu nêu đặc điểm hay câu nêu hoạt động |
 | Tìm từ trong câu | 2 | Tìm từ chỉ người / hoạt động / đặc điểm / sự vật trong một câu |
 
+---
+
+## Bộ đề "Ôn tập trên lớp"
+
+Dựng từ 44 trang đề ôn tập viết tay (thư mục `trenlop`).
+**Đáp án do người làm bài tự xác định** (không dựa vào nét chữ học sinh).
+
+### Môn Toán (24 câu – 10 điểm)
+
+**PHẦN I. TRẮC NGHIỆM (6 điểm) – 14 câu.** Mỗi đề luôn có 1 câu của mỗi nhóm:
+
+| Nhóm | Nội dung |
+|---|---|
+| Số cơ bản | Số liền trước/sau, số tròn chục, hàng chục/đơn vị, sắp xếp, tổng chữ số |
+| Phép tính | Cộng/trừ, hiệu/tổng, tìm số cần điền |
+| Chọn phép tính | Phép tính có kết quả lớn nhất/bé nhất, bằng số cho trước, đúng/sai |
+| Số ở giữa | Điền số vào giữa hai phép tính, ví dụ 17 + 25 < … < 95 − 40 |
+| Điền dấu so sánh | `>` `<` `=` |
+| Đúng/Sai | Các phát biểu đúng/sai |
+| Đơn vị | cm, dm, kg, l |
+| Hình học | Đếm hình, đoạn thẳng, đường gấp khúc |
+| Ghép số | Ghép số từ các chữ số cho trước |
+| Tia số | Điền số còn thiếu của dãy số, tia số có hình |
+| Cân đỗ | So sánh trọng lượng qua cân cân bằng |
+| Tên gọi | Số bị trừ, số trừ, tổng, số hạng |
+| Đồng hồ | Xem đồng hồ kim, đối chiếu với giờ kiểu 24 giờ |
+| Thời gian | Quy đổi giờ, ngày/tháng/thứ |
+
+**PHẦN II. TỰ LUẬN (4 điểm) – 10 câu:**
+2 câu đặt tính · 1 câu tính biểu thức · 1 câu tìm số cần điền · 1 câu điền chữ số còn thiếu ·
+1 câu bài toán · 1 câu bài toán ngược · 1 câu đơn vị · 1 câu hình học ·
+1 câu sơ đồ số / tháp số / xếp kết quả
+
+### Môn Tiếng Việt (24 câu – 10 điểm)
+
+**PHẦN I. ĐỌC HIỂU (6 điểm) – 12 câu:** mỗi đề lấy ngẫu nhiên 4 trong 10 bài đọc, mỗi bài 3 câu hỏi
+(chỉnh bằng `pickPassages` và `perPassage` trong `js/questions-trenlop.js`). Các bài đọc:
+"Chuyện trong vườn", "Soi đèn tìm bạn", "Thần đồng Lương Thế Vinh", "Ông bác sĩ già",
+"Bài học đầu tiên của Gấu con", "Những bức tranh em vẽ", "Người bạn nhỏ", "Đại bàng và chim sẻ",
+"Ngọt ngào tình bạn", "Mèo con và quyển sách".
+
+**PHẦN II. LUYỆN TỪ VÀ CHÍNH TẢ (4 điểm) – 12 câu:** phân loại từ (2), chính tả (2), điền âm/tiếng (1),
+điền từ ngữ (1), dấu câu (2), xác định câu (2), tìm từ trong câu (2).
+
 ## Chú thích kỹ thuật
 - Mỗi lần làm bài, câu hỏi và các đáp án A–B–C–D đều được **xoáo trộn ngẫu nhiên**
   nên các bạn làm cùng lúc vẫn có đề khác nhau.
-- Ngân hàng câu hỏi nằm trong `js/questions.js` — giáo viên có thể tự thêm/bớt câu hỏi.
-  Hiện có **186 câu** (Toán 153 câu, Tiếng Việt 33 câu).
+- Ngân hàng câu hỏi nằm trong `js/questions.js` (bộ **Mở rộng**) và
+  `js/questions-trenlop.js` (bộ **Ôn tập trên lớp**). Tổng cộng **479 câu**:
+  - Mở rộng: 186 câu (Toán 153, Tiếng Việt 33)
+  - Ôn tập trên lớp: 293 câu (Toán 201, Tiếng Việt 92)
 - **Quy ước:** mọi phép cộng/trừ đều có kết quả **dưới 100**; đơn vị đo chiều dài chỉ dùng **cm và dm**.
-- Cả hai phần Toán dùng cơ chế **lấy mẫu theo nhóm** (`pickGroups`): mỗi đề luôn có đủ
+- Bộ Mở rộng: cả hai phần Toán dùng cơ chế **lấy mẫu theo nhóm** (`pickGroups`): mỗi đề luôn có đủ
   **22 dạng bài Toán** và **6 dạng bài Tiếng Việt**, không bao giờ thiếu dạng.
 - Hình trong đề được **vẽ bằng SVG** (không cần ảnh), hiển thị sharp ở mọi kích thước và in được đẹp.
 - Chấm điểm **tự động**: đáp án trắc nghiệm so khớp lựa chọn, đáp án tự luận
@@ -91,6 +146,7 @@ thi-thu/
 ├── css/
 │   └── style.css       (kiểu dáng)
 └── js/
-    ├── questions.js    (ngân hàng câu hỏi)
-    └── app.js          (logic thi + chấm điểm)
+    ├── questions.js          (ngân hàng: Mở rộng)
+    ├── questions-trenlop.js  (ngân hàng: Ôn tập trên lớp)
+    └── app.js                (logic thi + chấm điểm)
 ```
