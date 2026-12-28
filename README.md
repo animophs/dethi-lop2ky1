@@ -1,18 +1,19 @@
 # Trang thi thử – Toán & Tiếng Việt (Lớp 2)
 
 Trang web thi thử được làm theo phong cách các đề thi tham khảo (Trường TH / Tiểu học,
-năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**, và **2 bộ đề** riêng biệt:
+năm học 2026 – 2027), gồm 2 môn: **Toán** và **Tiếng Việt**, và **3 bộ đề** riêng biệt:
 
 | Bộ đề | Nguồn | Đặc điểm |
 |---|---|---|
 | **Ôn tập trên lớp** | Dựng từ các đề ôn tập viết tay trong thư mục `trenlop` | Các dạng bài đã luyện tập trên lớp |
+| **Toán cuối HK1** | Dựng từ file `MÔN TOÁN 2-CUỐI HK1.pdf` | Chỉ có môn Toán |
 | **Mở rộng** | Bộ đề gốc (mục `De thi`) | Bài tập mở rộng, thử thách thêm |
 
 ## Cách dùng
 
 1. Mở file `index.html` bằng trình duyệt (Chrome / Edge / Firefox).
 2. Chọn tên trong danh sách: **Sóc (Quỳnh Diệp)** hoặc **Thỏ (Ngọc Diệp)**.
-3. Chọn **bộ đề**: **Ôn tập trên lớp** hoặc **Mở rộng**.
+3. Chọn **bộ đề**: **Ôn tập trên lớp**, **Toán cuối HK1** (chỉ có môn Toán) hoặc **Mở rộng**.
 4. Chọn môn muốn thi: **Môn Toán** hoặc **Tiếng Việt**.
 5. Bấm **Bắt đầu thi thử**.
 6. Làm bài (mỗi môn **24 câu hỏi**, thời gian 45 phút, đồng hồ đếm ngược).
@@ -140,7 +141,8 @@ Dựng từ 44 trang đề ôn tập viết tay (thư mục `trenlop`).
 - Mỗi lần làm bài, câu hỏi và các đáp án A–B–C–D đều được **xoáo trộn ngẫu nhiên**
   nên các bạn làm cùng lúc vẫn có đề khác nhau.
 - Ngân hàng câu hỏi nằm trong `js/questions.js` (bộ **Mở rộng**) và
-  `js/questions-trenlop.js` (bộ **Ôn tập trên lớp**). Tổng cộng **828 câu**:
+  `js/questions-trenlop.js` (bộ **Ôn tập trên lớp**). Tổng cộng **984 câu**:
+  - Toán cuối HK1 (`js/questions-2.js`): 156 câu Toán
   - Mở rộng: 186 câu (Toán 153, Tiếng Việt 33)
   - Ôn tập trên lớp: 642 câu (Toán 550, trong đó 349 câu thay số cùng dạng đề; Tiếng Việt 92)
 - Mỗi khi sửa file trong `js/` hoặc `css/`, đổi số sau `?v=` trong `index.html` để máy tải bản mới.
@@ -159,6 +161,7 @@ thi-thu/
 │   └── style.css       (kiểu dáng)
 └── js/
     ├── questions.js          (ngân hàng: Mở rộng)
+    ├── questions-2.js        (ngân hàng: Toán cuối HK1)
     ├── questions-trenlop.js  (ngân hàng: Ôn tập trên lớp)
     └── app.js                (logic thi + chấm điểm)
 ```

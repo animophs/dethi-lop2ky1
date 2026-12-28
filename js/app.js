@@ -190,10 +190,28 @@
     });
   }
 
-  var EXAM_BANK_LABELS = { morong: "Mở rộng", trenlop: "Ôn tập trên lớp" };
+  var EXAM_BANK_LABELS = { morong: "Mở rộng", trenlop: "Ôn tập trên lớp", cuoihk1: "Toán cuối HK1" };
 
   function getBank(bankKey) {
-    return bankKey === "trenlop" ? EXAMS_TRENLOP : EXAMS;
+    if (bankKey === "trenlop") return EXAMS_TRENLOP;
+    if (bankKey === "cuoihk1") return EXAMS_BANK2;
+    return EXAMS;
+  }
+
+  function selectSubject(subjectKey) {
+    state.subject = subjectKey;
+    $all("#subjectGrid .subject-card").forEach(function (c) {
+      c.classList.toggle("is-selected", c.getAttribute("data-subject") === subjectKey);
+    });
+  }
+
+  // Khoá những môn mà bộ đề đang chọn không có
+  function updateSubjects() {
+    var bank = getBank(state.bank);
+    $all("#subjectGrid .subject-card").forEach(function (c) {
+      c.disabled = !bank[c.getAttribute("data-subject")];
+    });
+    if (!bank[state.subject]) selectSubject(Object.keys(bank)[0]);
   }
 
   function buildExam(bankKey, subjectKey) {
@@ -684,9 +702,7 @@
     // Chọn môn
     $all("#subjectGrid .subject-card").forEach(function (card) {
       card.addEventListener("click", function () {
-        $all("#subjectGrid .subject-card").forEach(function (c) { c.classList.remove("is-selected"); });
-        card.classList.add("is-selected");
-        state.subject = card.getAttribute("data-subject");
+        selectSubject(card.getAttribute("data-subject"));
       });
     });
 
@@ -696,6 +712,7 @@
         $all("#bankGrid .bank-card").forEach(function (c) { c.classList.remove("is-selected"); });
         card.classList.add("is-selected");
         state.bank = card.getAttribute("data-bank");
+        updateSubjects();
       });
     });
 

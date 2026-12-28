@@ -162,6 +162,7 @@ body{
   background:var(--primary-soft);
   box-shadow:0 0 0 4px rgba(37,99,235,.10);
 }
+.subject-card:disabled{opacity:.45;cursor:not-allowed;transform:none;border-color:var(--line);background:#f8fafc}
 .subject-emoji{font-size:1.5rem;line-height:1}
 .subject-name{font-weight:700;font-size:1rem;color:var(--ink)}
 .subject-desc{font-size:.8rem;color:var(--muted)}
@@ -169,7 +170,7 @@ body{
 /* Bộ đề */
 .bank-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,1fr);
   gap:14px;
   margin-top:8px;
 }
