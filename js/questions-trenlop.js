@@ -2751,8 +2751,8 @@ var EXAMS_TRENLOP = {
 
           /* ---------- Tìm từ trong câu ---------- */
           { group: "tl-timtu", q: "Từ “khoe khoang” trong câu “Ở khu rừng nọ, có một con đại bàng luôn khoe khoang rằng nó là con chim bay cao nhất” thuộc từ loại nào?",
-            options: ["Từ chỉ đặc điểm", "Từ chỉ hoạt động", "Từ chỉ sự vật", "Từ chỉ người"], a: 0,
-            exp: "“Khoe khoang” là từ chỉ đặc điểm." },
+            options: ["Từ chỉ hoạt động", "Từ chỉ đặc điểm", "Từ chỉ sự vật", "Từ chỉ người"], a: 0,
+            exp: "“Khoe khoang” là từ chỉ hoạt động (việc đại bàng làm: khoe rằng mình bay cao nhất)." },
 
           { group: "tl-timtu", q: "Tìm 2 từ chỉ hoạt động của loài chim trong câu: “Chim sẻ chuyền cành, bắt sâu”.",
             options: ["chuyền, bắt", "chim, cành", "sẻ, sâu", "cành, sâu"], a: 0,
